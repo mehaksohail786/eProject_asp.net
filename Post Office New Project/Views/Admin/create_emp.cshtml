@@ -1,0 +1,360 @@
+﻿@* 
+@model Post_Office_New_Project.Models.create_emp
+
+@{
+    ViewData["Title"] = "Create Employee";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<h2>Create Employee</h2>
+
+<form asp-action="create_emp" method="post" asp-controller="Home">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <!-- First Name -->
+    <div class="form-group">
+        <label asp-for="first_name"></label>
+        <input asp-for="first_name" class="form-control" />
+        <span asp-validation-for="first_name" class="text-danger"></span>
+    </div>
+
+    <!-- Last Name -->
+    <div class="form-group">
+        <label asp-for="last_name"></label>
+        <input asp-for="last_name" class="form-control" />
+        <span asp-validation-for="last_name" class="text-danger"></span>
+    </div>
+
+    <!-- Date of Birth -->
+    <div class="form-group">
+        <label asp-for="date_of_birth"></label>
+        <input asp-for="date_of_birth" type="date" class="form-control" />
+        <span asp-validation-for="date_of_birth" class="text-danger"></span>
+    </div>
+
+    <!-- Gender -->
+    <div class="form-group">
+        <label asp-for="Gender"></label>
+        <select asp-for="Gender" class="form-control">
+            <option value="">-- Select Gender --</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+
+    <!-- Employee ID (int) -->
+    <div class="form-group">
+        <label asp-for="emp_id"></label>
+        <input asp-for="emp_id" class="form-control" />
+        <span asp-validation-for="emp_id" class="text-danger"></span>
+    </div>
+
+    <!-- Branch -->
+    <div class="form-group">
+        <label asp-for="branch_assignment"></label>
+        <input asp-for="branch_assignment" class="form-control" />
+    </div>
+
+    <!-- Position -->
+    <div class="form-group">
+        <label asp-for="position_or_role"></label>
+        <input asp-for="position_or_role" class="form-control" />
+    </div>
+
+    <!-- Department -->
+    <div class="form-group">
+        <label asp-for="department"></label>
+        <input asp-for="department" class="form-control" />
+    </div>
+
+    <!-- Joining Date -->
+    <div class="form-group">
+        <label asp-for="joining_date"></label>
+        <input asp-for="joining_date" type="date" class="form-control" />
+    </div>
+
+    <!-- Employee Type -->
+    <div class="form-group">
+        <label asp-for="emp_type"></label>
+        <input asp-for="emp_type" class="form-control" />
+    </div>
+
+    <!-- Reporting Manager -->
+    <div class="form-group">
+        <label asp-for="reporting_manager"></label>
+        <input asp-for="reporting_manager" class="form-control" />
+    </div>
+
+    <!-- Employee Status -->
+    <div class="form-group">
+        <label asp-for="emp_status"></label>
+        <input asp-for="emp_status" class="form-control" />
+    </div>
+
+    <!-- Official Email -->
+    <div class="form-group">
+        <label asp-for="official_email"></label>
+        <input asp-for="official_email" type="email" class="form-control" />
+    </div>
+
+    <!-- Personal Email -->
+    <div class="form-group">
+        <label asp-for="personal_email"></label>
+        <input asp-for="personal_email" type="email" class="form-control" />
+    </div>
+
+    <!-- Official Contact (int) -->
+    <div class="form-group">
+        <label asp-for="official_contact"></label>
+        <input asp-for="official_contact" type="number" class="form-control" />
+    </div>
+
+    <!-- Personal Contact (int) -->
+    <div class="form-group">
+        <label asp-for="personal_contact"></label>
+        <input asp-for="personal_contact" type="number" class="form-control" />
+    </div>
+
+    <!-- Address -->
+    <div class="form-group">
+        <label asp-for="residential_address"></label>
+        <textarea asp-for="residential_address" class="form-control"></textarea>
+    </div>
+
+    <!-- Username -->
+    <div class="form-group">
+        <label asp-for="emp_user_name"></label>
+        <input asp-for="emp_user_name" class="form-control" />
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+        <label asp-for="initial_password"></label>
+        <input asp-for="initial_password" type="password" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">
+        Create Employee
+    </button>
+</form>
+
+ *@
+@model Post_Office_New_Project.Models.create_emp
+
+@{
+    ViewData["Title"] = "Create Employee";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+    :root {
+        --accent-violet: #7c3aed;
+    }
+
+    .create-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .create-header {
+        background: linear-gradient(135deg, var(--accent-violet), #6d28d9);
+        color: white;
+        padding: 25px 30px;
+    }
+
+    .form-section {
+        background: #faf5ff;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 25px;
+        border: 1px solid #e9d5ff;
+    }
+
+    .section-title {
+        color: var(--accent-violet);
+        font-weight: 600;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #e9d5ff;
+        padding-bottom: 10px;
+    }
+
+    .btn-create {
+        background: linear-gradient(135deg, var(--accent-violet), #6d28d9);
+        border: none;
+        color: white;
+        padding: 12px 30px;
+        font-weight: 600;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container my-4">
+    <div class="create-card">
+
+        <!-- Header -->
+        <div class="create-header">
+            <h1>
+                <i class="fas fa-user-plus"></i>
+                Create New Employee
+                <span class="badge bg-light text-dark ms-2">Admin Only</span>
+            </h1>
+            <p class="mb-0">Organization Head exclusive</p>
+        </div>
+
+        <!-- Body -->
+        <div class="p-4">
+            <form asp-action="create_emp" asp-controller="Admin" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <!-- BASIC INFO -->
+                <div class="form-section">
+                    <h5 class="section-title"><i class="fas fa-id-card"></i> Basic Information</h5>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="first_name" class="form-label"></label>
+                            <input asp-for="first_name" class="form-control" />
+                            <span asp-validation-for="first_name" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="last_name" class="form-label"></label>
+                            <input asp-for="last_name" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="date_of_birth" class="form-label"></label>
+                            <input asp-for="date_of_birth" type="date" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Gender" class="form-label"></label>
+                            <select asp-for="Gender" class="form-select">
+                                <option value="">Select</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMPLOYMENT -->
+                <div class="form-section">
+                    <h5 class="section-title"><i class="fas fa-briefcase"></i> Employment Details</h5>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="emp_id" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text">EMP</span>
+                                <input asp-for="emp_id" class="form-control" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="branch_assignment" class="form-label"></label>
+                            <input asp-for="branch_assignment" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="position_or_role" class="form-label"></label>
+                            <input asp-for="position_or_role" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="department" class="form-label"></label>
+                            <input asp-for="department" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="joining_date" class="form-label"></label>
+                            <input asp-for="joining_date" type="date" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="emp_type" class="form-label"></label>
+                            <input asp-for="emp_type" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="reporting_manager" class="form-label"></label>
+                            <input asp-for="reporting_manager" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="emp_status" class="form-label"></label>
+                            <input asp-for="emp_status" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACT -->
+                <div class="form-section">
+                    <h5 class="section-title"><i class="fas fa-address-book"></i> Contact Information</h5>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="official_email" class="form-label"></label>
+                            <input asp-for="official_email" type="email" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="personal_email" class="form-label"></label>
+                            <input asp-for="personal_email" type="email" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="official_contact" class="form-label"></label>
+                            <input asp-for="official_contact" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="personal_contact" class="form-label"></label>
+                            <input asp-for="personal_contact" class="form-control" />
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="residential_address" class="form-label"></label>
+                            <textarea asp-for="residential_address" class="form-control"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOGIN -->
+                <div class="form-section">
+                    <h5 class="section-title"><i class="fas fa-key"></i> Login Credentials</h5>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="emp_user_name" class="form-label"></label>
+                            <input asp-for="emp_user_name" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="initial_password" class="form-label"></label>
+                            <input asp-for="initial_password" type="password" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBMIT -->
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-create">
+                        <i class="fas fa-user-plus me-2"></i>Create Employee
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

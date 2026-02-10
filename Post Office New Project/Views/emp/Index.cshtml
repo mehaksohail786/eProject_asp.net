@@ -1,0 +1,251 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/_empLayout.cshtml";
+}
+<!-- DASHBOARD CONTENT -->
+<div class="dashboard-content">
+    <!-- QUICK STATS -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));">
+                <i class="fas fa-box-open"></i>
+            </div>
+            <div class="stat-info">
+                <h3>47</h3>
+                <p>Today's Deliveries</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-green), #34d399);">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3>312</h3>
+                <p>Completed This Week</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-orange), #fbbf24);">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+                <h3>18</h3>
+                <p>Pending Processing</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-purple), #a78bfa);">
+                <i class="fas fa-rupee-sign"></i>
+            </div>
+            <div class="stat-info">
+                <h3>₹28,450</h3>
+                <p>Total Collection</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="section-header">
+        <h2>Quick Actions</h2>
+    </div>
+
+    <div class="quick-actions-grid">
+        <div class="action-card" onclick="openNewDelivery()">
+            <div class="action-card-header">
+                <div class="action-icon" style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+                <h5>New Delivery Entry</h5>
+            </div>
+            <p>Register new parcel, letter, or money order delivery with customer details</p>
+            <button class="action-btn">
+                <i class="fas fa-plus me-1"></i>Create New
+            </button>
+        </div>
+
+        <div class="action-card" onclick="openSearch()">
+            <div class="action-card-header">
+                <div class="action-icon" style="background: linear-gradient(135deg, var(--accent-teal), #14b8a6);">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h5>Search Deliverables</h5>
+            </div>
+            <p>Advanced search for deliveries by tracking number, customer, or status</p>
+            <button class="action-btn">
+                <i class="fas fa-search me-1"></i>Search Records
+            </button>
+        </div>
+
+        <div class="action-card" onclick="openCharges()">
+            <div class="action-card-header">
+                <div class="action-icon" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h5>Calculate Charges</h5>
+            </div>
+            <p>Check service charges based on weight, distance, and service type</p>
+            <button class="action-btn">
+                <i class="fas fa-calculator me-1"></i>View Charges
+            </button>
+        </div>
+    </div>
+
+    <!-- RECENT DELIVERABLES -->
+    <div class="table-container">
+        <div class="table-header">
+            <h3>Recent Deliverables</h3>
+            <div class="table-actions">
+                <button class="btn-outline">
+                    <i class="fas fa-filter me-1"></i>Filter
+                </button>
+                <button class="btn-primary">
+                    <i class="fas fa-plus me-1"></i>Add New
+                </button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Delivery #</th>
+                        <th>Type</th>
+                        <th>Customer</th>
+                        <th>Destination</th>
+                        <th>Weight</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>PK789456123</strong></td>
+                        <td><i class="fas fa-box me-1"></i>Parcel</td>
+                        <td>Rajesh Kumar</td>
+                        <td>Mumbai</td>
+                        <td>2.5 kg</td>
+                        <td><span class="status-badge status-delivered">Delivered</span></td>
+                        <td>2024-03-15</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-sm btn-view"><i class="fas fa-eye"></i></button>
+                                <button class="btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>LT321654987</strong></td>
+                        <td><i class="fas fa-envelope me-1"></i>Letter</td>
+                        <td>Sunita Patel</td>
+                        <td>Delhi</td>
+                        <td>50 g</td>
+                        <td><span class="status-badge status-processing">In Transit</span></td>
+                        <td>2024-03-14</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-sm btn-view"><i class="fas fa-eye"></i></button>
+                                <button class="btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>SP555888777</strong></td>
+                        <td><i class="fas fa-shipping-fast me-1"></i>Speed Post</td>
+                        <td>Tech Corp Ltd</td>
+                        <td>Bangalore</td>
+                        <td>1.2 kg</td>
+                        <td><span class="status-badge status-pending">Processing</span></td>
+                        <td>2024-03-14</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-sm btn-view"><i class="fas fa-eye"></i></button>
+                                <button class="btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>VPP123456789</strong></td>
+                        <td><i class="fas fa-money-bill-wave me-1"></i>VPP</td>
+                        <td>Amit Sharma</td>
+                        <td>Chennai</td>
+                        <td>800 g</td>
+                        <td><span class="status-badge status-pending">Payment Pending</span></td>
+                        <td>2024-03-13</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-sm btn-view"><i class="fas fa-eye"></i></button>
+                                <button class="btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>MO987654321</strong></td>
+                        <td><i class="fas fa-money-check me-1"></i>Money Order</td>
+                        <td>Ramesh Gupta</td>
+                        <td>Kolkata</td>
+                        <td>—</td>
+                        <td><span class="status-badge status-delivered">Completed</span></td>
+                        <td>2024-03-12</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-sm btn-view"><i class="fas fa-eye"></i></button>
+                                <button class="btn-sm btn-edit"><i class="fas fa-edit"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SERVICE CHARGE LOOKUP -->
+    <div class="charge-lookup">
+        <h3>Service Charge Lookup</h3>
+        <div class="charge-filters">
+            <select class="form-select" id="serviceType">
+                <option value="">Select Service Type</option>
+                <option value="normal">Normal Post</option>
+                <option value="speed">Speed Post</option>
+                <option value="courier">Courier</option>
+                <option value="vpp">VPP</option>
+                <option value="money">Money Order</option>
+            </select>
+
+            <select class="form-select" id="weightRange">
+                <option value="">Select Weight Range</option>
+                <option value="0-50">0-50 grams</option>
+                <option value="51-200">51-200 grams</option>
+                <option value="201-500">201-500 grams</option>
+                <option value="501-1000">501-1000 grams</option>
+                <option value="1000+">Above 1 kg</option>
+            </select>
+
+            <select class="form-select" id="destinationType">
+                <option value="">Destination Type</option>
+                <option value="local">Local</option>
+                <option value="national">National</option>
+                <option value="international">International</option>
+            </select>
+
+            <button class="btn-primary" onclick="checkCharges()">
+                <i class="fas fa-search me-1"></i>Check Charges
+            </button>
+        </div>
+
+        <div class="charge-result" id="chargeResult" style="display: none;">
+            <h5>Estimated Charges</h5>
+            <p><strong>Service:</strong> <span id="chargeService">Speed Post</span></p>
+            <p><strong>Weight:</strong> <span id="chargeWeight">200 grams</span></p>
+            <p><strong>Destination:</strong> <span id="chargeDest">National</span></p>
+            <p><strong>Total Charges:</strong> ₹<span id="chargeAmount">85</span></p>
+            <small class="text-muted">Last updated by Admin on 2024-03-10</small>
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management | TARS E-Post Office</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --accent-emerald: #10b981;
+        }
+        
+        body {
+            background: #f8fafc;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .employee-management-container {
+            max-width: 1400px;
+            margin: 30px auto;
+        }
+        
+        .management-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .management-header {
+            background: linear-gradient(135deg, var(--accent-emerald), #059669);
+            color: white;
+            padding: 25px 30px;
+        }
+        
+        .management-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .management-body {
+            padding: 30px;
+        }
+        
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: #f0fdf4;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-emerald);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        
+        .search-filters {
+            background: #f0fdf4;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .employee-table-container {
+            margin-top: 30px;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .table-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .employee-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .employee-table th {
+            background: #f0fdf4;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent-emerald);
+            border-bottom: 2px solid #bbf7d0;
+        }
+        
+        .employee-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .employee-table tr:hover {
+            background: #f0fdf4;
+        }
+        
+        .employee-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-inactive {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-edit {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .btn-reset {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .btn-deactivate {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .btn-view {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .approval-section {
+            background: #fffbeb;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid #fcd34d;
+        }
+        
+        .btn-manage {
+            background: linear-gradient(135deg, var(--accent-emerald), #059669);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="employee-management-container">
+        <div class="management-card">
+            <!-- Header -->
+            <div class="management-header">
+                <h1>
+                    <i class="fas fa-users-cog"></i>
+                    Employee Management
+                    <span class="badge bg-light text-emerald ms-2">Admin Only</span>
+                </h1>
+                <p class="mb-0">Organization Head: Manage all employee accounts and profiles</p>
+            </div>
+            
+            <!-- Body -->
+            <div class="management-body">
+                <!-- Statistics Bar -->
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-value">147</div>
+                        <div class="stat-label">Total Employees</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">New This Month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Pending Approvals</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">On Leave</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Probation</div>
+                    </div>
+                </div>
+                
+                <!-- Search & Filters -->
+                <div class="search-filters">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Search Employees</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   placeholder="Name, ID, Email">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Branch</label>
+                            <select class="form-select">
+                                <option value="">All Branches</option>
+                                <option>Mumbai Central</option>
+                                <option>Delhi North</option>
+                                <option>Bangalore South</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Department</label>
+                            <select class="form-select">
+                                <option value="">All Departments</option>
+                                <option>Operations</option>
+                                <option>Customer Service</option>
+                                <option>Accounts</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option value="">All Status</option>
+                                <option>Active</option>
+                                <option>Inactive</option>
+                                <option>On Leave</option>
+                                <option>Probation</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Position</label>
+                            <select class="form-select">
+                                <option value="">All Positions</option>
+                                <option>Manager</option>
+                                <option>Supervisor</option>
+                                <option>Clerk</option>
+                                <option>Officer</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-emerald w-100">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="table-actions">
+                    <button class="btn btn-emerald" onclick="createNewEmployee()">
+                        <i class="fas fa-user-plus me-2"></i>Create New
+                    </button>
+                    <button class="btn btn-outline-emerald">
+                        <i class="fas fa-download me-2"></i>Export List
+                    </button>
+                    <button class="btn btn-outline-emerald">
+                        <i class="fas fa-filter me-2"></i>Advanced Filters
+                    </button>
+                    <button class="btn btn-outline-emerald" onclick="showApprovals()">
+                        <i class="fas fa-user-check me-2"></i>Approvals (5)
+                    </button>
+                </div>
+                
+                <!-- Employees Table -->
+                <div class="employee-table-container">
+                    <div class="table-header">
+                        <h4>
+                            <i class="fas fa-list me-2"></i>
+                            All Employees
+                        </h4>
+                        <div class="text-muted">Showing 1-10 of 147 employees</div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="employee-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>ID</th>
+                                    <th>Branch</th>
+                                    <th>Position</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="employee-avatar">JS</div>
+                                            <div>
+                                                <strong>John Smith</strong>
+                                                <div class="text-muted small">+91 9876543210</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>EMP00123</strong></td>
+                                    <td>Mumbai Central</td>
+                                    <td>Delivery Manager</td>
+                                    <td>john.smith@tarspost.gov</td>
+                                    <td>
+                                        <span class="status-badge status-active">Active</span>
+                                    </td>
+                                    <td>Today, 09:42</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action btn-view" title="View Profile">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-action btn-edit" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-action btn-reset" title="Reset Password">
+                                                <i class="fas fa-key"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="employee-avatar">PS</div>
+                                            <div>
+                                                <strong>Priya Sharma</strong>
+                                                <div class="text-muted small">+91 9876543211</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>EMP00124</strong></td>
+                                    <td>Delhi North</td>
+                                    <td>Customer Service</td>
+                                    <td>priya.sharma@tarspost.gov</td>
+                                    <td>
+                                        <span class="status-badge status-pending">Update Pending</span>
+                                    </td>
+                                    <td>Yesterday, 14:20</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action btn-view">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-action btn-edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-action btn-reset">
+                                                <i class="fas fa-key"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="employee-avatar">RP</div>
+                                            <div>
+                                                <strong>Raj Patel</strong>
+                                                <div class="text-muted small">+91 9876543212</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>EMP00125</strong></td>
+                                    <td>Bangalore South</td>
+                                    <td>Sorting Supervisor</td>
+                                    <td>raj.patel@tarspost.gov</td>
+                                    <td>
+                                        <span class="status-badge status-active">Active</span>
+                                    </td>
+                                    <td>Today, 11:15</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action btn-view">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-action btn-edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-action btn-reset">
+                                                <i class="fas fa-key"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="employee-avatar">AV</div>
+                                            <div>
+                                                <strong>Anita Verma</strong>
+                                                <div class="text-muted small">+91 9876543213</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><strong>EMP00126</strong></td>
+                                    <td>Chennai East</td>
+                                    <td>Accounts Officer</td>
+                                    <td>anita.verma@tarspost.gov</td>
+                                    <td>
+                                        <span class="status-badge status-inactive">On Leave</span>
+                                    </td>
+                                    <td>2024-03-10</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-action btn-view">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-action btn-edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Page navigation" class="mt-3">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">4</a></li>
+                            <li class="page-item"><a class="page-link" href="#">5</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <!-- Profile Approvals Section -->
+                <div class="approval-section" id="approvalsSection" style="display: none;">
+                    <h5 class="mb-3">
+                        <i class="fas fa-user-check text-warning me-2"></i>
+                        Pending Profile Approvals
+                    </h5>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Update Type</th>
+                                    <th>Current Value</th>
+                                    <th>Requested Value</th>
+                                    <th>Requested On</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>EMP00124</strong> (Priya Sharma)</td>
+                                    <td>Email Update</td>
+                                    <td>priya@tarspost.gov</td>
+                                    <td>priya.sharma@tarspost.gov</td>
+                                    <td>2024-03-14</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success me-1">
+                                            <i class="fas fa-check"></i> Approve
+                                        </button>
+                                        <button class="btn btn-sm btn-danger">
+                                            <i class="fas fa-times"></i> Reject
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>EMP00130</strong> (Sanjay Kumar)</td>
+                                    <td>Phone Number</td>
+                                    <td>9876543210</td>
+                                    <td>9876543290</td>
+                                    <td>2024-03-13</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-success me-1">
+                                            <i class="fas fa-check"></i> Approve
+                                        </button>
+                                        <button class="btn btn-sm btn-danger">
+                                            <i class="fas fa-times"></i> Reject
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Bulk Actions -->
+                <div class="mt-4 p-3 bg-light border rounded">
+                    <h6 class="mb-3">
+                        <i class="fas fa-tasks text-emerald me-2"></i>
+                        Bulk Actions
+                    </h6>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <select class="form-select">
+                                <option value="">Select Action</option>
+                                <option>Reset Passwords</option>
+                                <option>Deactivate Accounts</option>
+                                <option>Change Branch</option>
+                                <option>Send Email Notification</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="selectAll">
+                                <label class="form-check-label" for="selectAll">Select All Employees</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="selectActive">
+                                <label class="form-check-label" for="selectActive">Active Only</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="selectBranch">
+                                <label class="form-check-label" for="selectBranch">Current Branch Only</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-emerald w-100">
+                                <i class="fas fa-play me-2"></i>Apply Action
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show/hide approvals section
+        function showApprovals() {
+            const section = document.getElementById('approvalsSection');
+            if (section.style.display === 'none') {
+                section.style.display = 'block';
+                event.currentTarget.innerHTML = '<i class="fas fa-times me-2"></i>Hide Approvals';
+            } else {
+                section.style.display = 'none';
+                event.currentTarget.innerHTML = '<i class="fas fa-user-check me-2"></i>Approvals (5)';
+            }
+        }
+        
+        // Create new employee
+        function createNewEmployee() {
+            alert('Opening Create Employee Account form...');
+            // In real app: window.location.href = 'create-employee.html';
+        }
+        
+        // Table action buttons
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.btn-action');
+            if (!btn) return;
+            
+            const row = btn.closest('tr');
+            const empId = row.querySelector('td:nth-child(2) strong').textContent;
+            const empName = row.querySelector('td:nth-child(1) strong').textContent;
+            
+            if (btn.classList.contains('btn-view')) {
+                alert(`Viewing profile: ${empName} (${empId})`);
+            } else if (btn.classList.contains('btn-edit')) {
+                alert(`Editing employee: ${empName} (${empId})`);
+            } else if (btn.classList.contains('btn-reset')) {
+                if (confirm(`Reset password for ${empName}?\nA temporary password will be emailed.`)) {
+                    alert(`Password reset initiated for ${empId}\nTemporary password has been emailed.`);
+                }
+            } else if (btn.classList.contains('btn-deactivate')) {
+                if (confirm(`Deactivate account for ${empName}?\nEmployee will no longer be able to login.`)) {
+                    alert(`Account deactivated for ${empId}`);
+                }
+            }
+        });
+        
+        // Search functionality
+        document.querySelector('.search-filters .btn-emerald').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-filters input[type="text"]').value;
+            const branch = document.querySelector('.search-filters select:nth-child(2)').value;
+            const dept = document.querySelector('.search-filters select:nth-child(3)').value;
+            const status = document.querySelector('.search-filters select:nth-child(4)').value;
+            
+            let filters = [];
+            if (searchTerm) filters.push(`Search: "${searchTerm}"`);
+            if (branch) filters.push(`Branch: ${branch}`);
+            if (dept) filters.push(`Department: ${dept}`);
+            if (status) filters.push(`Status: ${status}`);
+            
+            if (filters.length > 0) {
+                alert(`Searching employees with filters:\n${filters.join('\n')}`);
+            } else {
+                alert('Showing all employees');
+            }
+        });
+        
+        // Approval actions
+        document.querySelectorAll('.approval-section .btn-success').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const empId = row.querySelector('td:nth-child(1) strong').textContent;
+                
+                if (confirm(`Approve profile update for ${empId}?`)) {
+                    alert(`Profile approved for ${empId}\nChanges have been applied.`);
+                    row.remove();
+                }
+            });
+        });
+        
+        document.querySelectorAll('.approval-section .btn-danger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const empId = row.querySelector('td:nth-child(1) strong').textContent;
+                
+                if (confirm(`Reject profile update for ${empId}?`)) {
+                    alert(`Profile update rejected for ${empId}\nEmployee has been notified.`);
+                    row.remove();
+                }
+            });
+        });
+    </script>
+    
+    <style>
+        .btn-emerald {
+            background: linear-gradient(135deg, var(--accent-emerald), #059669);
+            border: none;
+            color: white;
+        }
+        
+        .btn-outline-emerald {
+            border-color: var(--accent-emerald);
+            color: var(--accent-emerald);
+        }
+        
+        .btn-outline-emerald:hover {
+            background: var(--accent-emerald);
+            color: white;
+        }
+        
+        .text-emerald {
+            color: var(--accent-emerald);
+        }
+    </style>
+</body>
+</html>

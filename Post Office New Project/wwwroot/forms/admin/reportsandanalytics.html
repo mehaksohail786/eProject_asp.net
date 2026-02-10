@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports & Analytics | TARS E-Post Office</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --accent-indigo: #6366f1;
+            --success-green: #10b981;
+            --warning-orange: #f59e0b;
+            --danger-red: #ef4444;
+        }
+        
+        body {
+            background: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .reports-container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .reports-header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            border-left: 5px solid var(--accent-indigo);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-indigo);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card.revenue {
+            border-top-color: var(--success-green);
+        }
+        
+        .stat-card.volume {
+            border-top-color: var(--warning-orange);
+        }
+        
+        .stat-card.customers {
+            border-top-color: var(--danger-red);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .stat-change {
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+        
+        .positive {
+            color: var(--success-green);
+        }
+        
+        .negative {
+            color: var(--danger-red);
+        }
+        
+        .filters-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .date-range-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            height: 400px;
+        }
+        
+        .report-table-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        
+        .table-responsive {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .btn-generate {
+            background: linear-gradient(135deg, var(--accent-indigo), #4f46e5);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        
+        .btn-export {
+            background: var(--success-green);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        
+        .export-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .report-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .report-type-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .report-type-card:hover {
+            border-color: var(--accent-indigo);
+            transform: translateY(-3px);
+        }
+        
+        .report-type-card.selected {
+            border-color: var(--accent-indigo);
+            background: #eef2ff;
+        }
+        
+        .kpi-badge {
+            background: #e0e7ff;
+            color: var(--accent-indigo);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .time-periods {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .time-period-btn {
+            padding: 8px 20px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .time-period-btn.active {
+            background: var(--accent-indigo);
+            color: white;
+            border-color: var(--accent-indigo);
+        }
+        
+        @media (max-width: 768px) {
+            .reports-container {
+                padding: 10px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .date-range-selector {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reports-container">
+        <!-- Header -->
+        <div class="reports-header">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <h1 class="h3 mb-1">
+                        <i class="fas fa-chart-line text-indigo me-2"></i>
+                        Reports & Analytics Dashboard
+                    </h1>
+                    <p class="text-muted mb-0">Track performance, generate insights, and analyze postal operations</p>
+                </div>
+                <div class="mt-3 mt-md-0">
+                    <span class="badge bg-light text-dark fs-6">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        Last Updated: Today, 09:45 AM
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card revenue">
+                <div class="stat-label">
+                    <i class="fas fa-money-bill-wave"></i>
+                    Total Revenue
+                </div>
+                <div class="stat-value">$48,257</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up me-1"></i>12.5% vs last month
+                </div>
+            </div>
+            
+            <div class="stat-card volume">
+                <div class="stat-label">
+                    <i class="fas fa-box"></i>
+                    Mail Volume
+                </div>
+                <div class="stat-value">8,542</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up me-1"></i>8.2% vs last month
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">
+                    <i class="fas fa-truck"></i>
+                    On-time Delivery
+                </div>
+                <div class="stat-value">94.7%</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up me-1"></i>2.1% vs last month
+                </div>
+            </div>
+            
+            <div class="stat-card customers">
+                <div class="stat-label">
+                    <i class="fas fa-users"></i>
+                    New Customers
+                </div>
+                <div class="stat-value">327</div>
+                <div class="stat-change negative">
+                    <i class="fas fa-arrow-down me-1"></i>3.4% vs last month
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters Card -->
+        <div class="filters-card">
+            <h5 class="mb-4">
+                <i class="fas fa-filter me-2"></i>
+                Report Filters & Parameters
+            </h5>
+            
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Report Type</label>
+                    <select class="form-select">
+                        <option selected>Financial Summary</option>
+                        <option>Operational Efficiency</option>
+                        <option>Customer Analytics</option>
+                        <option>Service Performance</option>
+                        <option>Inventory Reports</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">Department</label>
+                    <select class="form-select">
+                        <option selected>All Departments</option>
+                        <option>Mail Processing</option>
+                        <option>Customer Service</option>
+                        <option>Logistics</option>
+                        <option>Finance</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Time Period</label>
+                    <div class="time-periods mb-2">
+                        <button class="time-period-btn active" onclick="setTimePeriod('today')">Today</button>
+                        <button class="time-period-btn" onclick="setTimePeriod('week')">This Week</button>
+                        <button class="time-period-btn" onclick="setTimePeriod('month')">This Month</button>
+                        <button class="time-period-btn" onclick="setTimePeriod('quarter')">This Quarter</button>
+                        <button class="time-period-btn" onclick="setTimePeriod('year')">This Year</button>
+                        <button class="time-period-btn" onclick="setTimePeriod('custom')">Custom</button>
+                    </div>
+                    
+                    <div class="date-range-selector" id="customDateRange" style="display: none;">
+                        <input type="date" class="form-control" value="2024-01-01">
+                        <span class="text-muted">to</span>
+                        <input type="date" class="form-control" value="2024-12-31">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-3">
+                <div class="col-md-12">
+                    <label class="form-label fw-semibold">Report Granularity</label>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="granularity" id="daily" checked>
+                        <label class="form-check-label" for="daily">Daily</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="granularity" id="weekly">
+                        <label class="form-check-label" for="weekly">Weekly</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="granularity" id="monthly">
+                        <label class="form-check-label" for="monthly">Monthly</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="granularity" id="quarterly">
+                        <label class="form-check-label" for="quarterly">Quarterly</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <div>
+                    <button class="btn-generate" onclick="generateReport()">
+                        <i class="fas fa-play-circle me-2"></i>
+                        Generate Report
+                    </button>
+                    <button class="btn btn-outline-secondary ms-2" onclick="resetFilters()">
+                        <i class="fas fa-redo me-2"></i>
+                        Reset Filters
+                    </button>
+                </div>
+                
+                <div class="export-options">
+                    <button class="btn-export" onclick="exportReport('pdf')">
+                        <i class="fas fa-file-pdf me-2"></i>
+                        PDF
+                    </button>
+                    <button class="btn btn-outline-success" onclick="exportReport('excel')">
+                        <i class="fas fa-file-excel me-2"></i>
+                        Excel
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="exportReport('csv')">
+                        <i class="fas fa-file-csv me-2"></i>
+                        CSV
+                    </button>
+                    <button class="btn btn-outline-dark" onclick="printReport()">
+                        <i class="fas fa-print me-2"></i>
+                        Print
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="chart-container">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Revenue Trend (Last 12 Months)
+                        </h5>
+                        <span class="kpi-badge">KPI: Revenue Growth</span>
+                    </div>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="chart-container">
+                    <h5 class="mb-4">
+                        <i class="fas fa-chart-pie me-2"></i>
+                        Service Distribution
+                    </h5>
+                    <canvas id="serviceDistributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Types -->
+        <div class="filters-card">
+            <h5 class="mb-4">
+                <i class="fas fa-file-alt me-2"></i>
+                Quick Report Types
+            </h5>
+            
+            <div class="report-type-grid">
+                <div class="report-type-card" onclick="selectReportType(this, 'financial')">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="fw-bold mb-2">
+                                <i class="fas fa-coins text-success me-2"></i>
+                                Financial Reports
+                            </h6>
+                            <p class="text-muted small mb-0">Revenue, expenses, profit margins, and financial KPIs</p>
+                        </div>
+                        <i class="fas fa-check-circle text-success" style="display: none;"></i>
+                    </div>
+                </div>
+                
+                <div class="report-type-card" onclick="selectReportType(this, 'operational')">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="fw-bold mb-2">
+                                <i class="fas fa-cogs text-warning me-2"></i>
+                                Operational Reports
+                            </h6>
+                            <p class="text-muted small mb-0">Mail volume, processing times, efficiency metrics</p>
+                        </div>
+                        <i class="fas fa-check-circle text-success" style="display: none;"></i>
+                    </div>
+                </div>
+                
+                <div class="report-type-card selected" onclick="selectReportType(this, 'customer')">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="fw-bold mb-2">
+                                <i class="fas fa-users text-primary me-2"></i>
+                                Customer Analytics
+                            </h6>
+                            <p class="text-muted small mb-0">Customer growth, satisfaction scores, retention rates</p>
+                        </div>
+                        <i class="fas fa-check-circle text-success"></i>
+                    </div>
+                </div>
+                
+                <div class="report-type-card" onclick="selectReportType(this, 'performance')">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="fw-bold mb-2">
+                                <i class="fas fa-tachometer-alt text-danger me-2"></i>
+                                Performance Metrics
+                            </h6>
+                            <p class="text-muted small mb-0">Service level agreements, delivery times, quality scores</p>
+                        </div>
+                        <i class="fas fa-check-circle text-success" style="display: none;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Data Table -->
+        <div class="report-table-container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">
+                    <i class="fas fa-table me-2"></i>
+                    Detailed Transaction Data
+                </h5>
+                <div>
+                    <span class="text-muted me-3">Showing 1-50 of 8,542 records</span>
+                    <select class="form-select d-inline-block w-auto">
+                        <option>50 rows</option>
+                        <option>100 rows</option>
+                        <option>250 rows</option>
+                        <option>All rows</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> ID</th>
+                            <th><i class="fas fa-calendar"></i> Date</th>
+                            <th><i class="fas fa-box"></i> Service Type</th>
+                            <th><i class="fas fa-dollar-sign"></i> Amount</th>
+                            <th><i class="fas fa-map-marker-alt"></i> Origin</th>
+                            <th><i class="fas fa-map-pin"></i> Destination</th>
+                            <th><i class="fas fa-clock"></i> Status</th>
+                            <th><i class="fas fa-user"></i> Customer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PO-8542</td>
+                            <td>2024-03-15</td>
+                            <td><span class="badge bg-primary">Express Mail</span></td>
+                            <td class="fw-bold">$24.50</td>
+                            <td>New York, NY</td>
+                            <td>Los Angeles, CA</td>
+                            <td><span class="badge bg-success">Delivered</span></td>
+                            <td>John Smith</td>
+                        </tr>
+                        <tr>
+                            <td>#PO-8541</td>
+                            <td>2024-03-15</td>
+                            <td><span class="badge bg-info">Priority Mail</span></td>
+                            <td class="fw-bold">$18.75</td>
+                            <td>Chicago, IL</td>
+                            <td>Miami, FL</td>
+                            <td><span class="badge bg-warning">In Transit</span></td>
+                            <td>Sarah Johnson</td>
+                        </tr>
+                        <tr>
+                            <td>#PO-8540</td>
+                            <td>2024-03-15</td>
+                            <td><span class="badge bg-secondary">Standard Mail</span></td>
+                            <td class="fw-bold">$3.20</td>
+                            <td>Boston, MA</td>
+                            <td>Seattle, WA</td>
+                            <td><span class="badge bg-success">Delivered</span></td>
+                            <td>Robert Chen</td>
+                        </tr>
+                        <tr>
+                            <td>#PO-8539</td>
+                            <td>2024-03-14</td>
+                            <td><span class="badge bg-primary">Express Mail</span></td>
+                            <td class="fw-bold">$32.10</td>
+                            <td>Houston, TX</td>
+                            <td>Denver, CO</td>
+                            <td><span class="badge bg-danger">Delayed</span></td>
+                            <td>Maria Garcia</td>
+                        </tr>
+                        <tr>
+                            <td>#PO-8538</td>
+                            <td>2024-03-14</td>
+                            <td><span class="badge bg-success">International</span></td>
+                            <td class="fw-bold">$45.80</td>
+                            <td>San Francisco, CA</td>
+                            <td>London, UK</td>
+                            <td><span class="badge bg-info">Processing</span></td>
+                            <td>David Miller</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <nav aria-label="Page navigation" class="mt-3">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Previous</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- KPI Summary -->
+        <div class="row">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-label">
+                        <i class="fas fa-bullseye"></i>
+                        Key Performance Indicators
+                    </div>
+                    <div class="mt-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Delivery Success Rate</span>
+                            <span class="fw-bold">94.7%</span>
+                        </div>
+                        <div class="progress mb-3" style="height: 8px;">
+                            <div class="progress-bar bg-success" style="width: 94.7%"></div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Customer Satisfaction</span>
+                            <span class="fw-bold">4.2/5.0</span>
+                        </div>
+                        <div class="progress mb-3" style="height: 8px;">
+                            <div class="progress-bar bg-info" style="width: 84%"></div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Cost Efficiency</span>
+                            <span class="fw-bold">88.3%</span>
+                        </div>
+                        <div class="progress mb-3" style="height: 8px;">
+                            <div class="progress-bar bg-warning" style="width: 88.3%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-8">
+                <div class="chart-container">
+                    <h5 class="mb-4">
+                        <i class="fas fa-chart-area me-2"></i>
+                        Monthly Performance Trends
+                    </h5>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Revenue ($)',
+                        data: [32000, 35000, 38000, 42000, 45000, 48000, 52000, 55000, 51000, 48000, 52000, 55000],
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+
+            // Service Distribution Chart
+            const serviceCtx = document.getElementById('serviceDistributionChart').getContext('2d');
+            new Chart(serviceCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Express Mail', 'Priority Mail', 'Standard Mail', 'International', 'Parcel Service'],
+                    datasets: [{
+                        data: [25, 30, 20, 15, 10],
+                        backgroundColor: [
+                            '#6366f1',
+                            '#10b981',
+                            '#f59e0b',
+                            '#ef4444',
+                            '#8b5cf6'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        }
+                    }
+                }
+            });
+
+            // Performance Chart
+            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+            new Chart(performanceCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    datasets: [
+                        {
+                            label: '2023',
+                            data: [85, 88, 92, 95],
+                            backgroundColor: 'rgba(99, 102, 241, 0.7)'
+                        },
+                        {
+                            label: '2024',
+                            data: [88, 91, 94, 97],
+                            backgroundColor: 'rgba(16, 185, 129, 0.7)'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        });
+
+        // Time Period Selection
+        function setTimePeriod(period) {
+            document.querySelectorAll('.time-period-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const customRange = document.getElementById('customDateRange');
+            if (period === 'custom') {
+                customRange.style.display = 'flex';
+            } else {
+                customRange.style.display = 'none';
+            }
+        }
+
+        // Report Type Selection
+        function selectReportType(element, type) {
+            document.querySelectorAll('.report-type-card').forEach(card => {
+                card.classList.remove('selected');
+                card.querySelector('.fa-check-circle').style.display = 'none';
+            });
+            
+            element.classList.add('selected');
+            element.querySelector('.fa-check-circle').style.display = 'block';
+            
+            // Update report type dropdown
+            document.querySelector('select').value = type.charAt(0).toUpperCase() + type.slice(1) + ' Report';
+        }
+
+        // Generate Report
+        function generateReport() {
+            const btn = document.querySelector('.btn-generate');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';
+            btn.disabled = true;
+            
+            // Simulate report generation
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check me-2"></i>Report Generated!';
+                btn.classList.remove('btn-generate');
+                btn.classList.add('btn-success');
+                
+                // Show success message
+                showAlert('Report generated successfully! Data is now updated.', 'success');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('btn-success');
+                    btn.classList.add('btn-generate');
+                    btn.disabled = false;
+                }, 2000);
+            }, 2000);
+        }
+
+        // Export Report
+        function exportReport(format) {
+            showAlert(`Exporting report as ${format.toUpperCase()}...`, 'info');
+            // In production, this would trigger a download
+        }
+
+        // Print Report
+        function printReport() {
+            window.print();
+        }
+
+        // Reset Filters
+        function resetFilters() {
+            document.querySelectorAll('.form-select').forEach(select => {
+                select.selectedIndex = 0;
+            });
+            
+            document.querySelectorAll('.time-period-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.querySelector('.time-period-btn').classList.add('active');
+            document.getElementById('customDateRange').style.display = 'none';
+            
+            showAlert('Filters have been reset to default values.', 'info');
+        }
+
+        // Show Alert
+        function showAlert(message, type) {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alert.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+
+        // Auto-refresh every 5 minutes
+        setInterval(() => {
+            const updateBadge = document.querySelector('.badge.bg-light.text-dark.fs-6');
+            const now = new Date();
+            updateBadge.innerHTML = `<i class="fas fa-calendar-alt me-2"></i>Last Updated: ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+        }, 300000);
+    </script>
+</body>
+</html>

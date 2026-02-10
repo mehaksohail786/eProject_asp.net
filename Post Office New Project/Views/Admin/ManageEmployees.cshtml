@@ -1,0 +1,137 @@
+﻿@model List<Post_Office_New_Project.Models.Employee>
+
+@{
+    ViewData["Title"] = "Manage Employees";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="employee-management-container">
+    <div class="management-card">
+
+        <!-- Header -->
+        <div class="management-header">
+            <h1>
+                <i class="fas fa-users-cog"></i>
+                Employee Management
+                <span class="badge bg-light text-emerald ms-2">Admin Only</span>
+            </h1>
+            <p class="mb-0">Organization Head: Manage all employee accounts</p>
+        </div>
+
+        <div class="management-body">
+
+            @if (Model != null && Model.Any())
+            {
+                <!-- Stats -->
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-value">@Model.Count</div>
+                        <div class="stat-label">Total Employees</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">@Model.Count(e => e.Status == "Active")</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">@Model.Count(e => e.Status == "On Leave")</div>
+                        <div class="stat-label">On Leave</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">@Model.Count(e => e.Status == "Probation")</div>
+                        <div class="stat-label">Probation</div>
+                    </div>
+                </div>
+
+                <!-- Action -->
+                <div class="mb-3">
+                    <a asp-action="CreateEmployee"
+                       asp-controller="Admin"
+                       class="btn btn-emerald">
+                        <i class="fas fa-user-plus me-2"></i>Create Employee
+                    </a>
+                </div>
+
+                <!-- Table -->
+                <div class="table-responsive">
+                    <table class="employee-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>ID</th>
+                                <th>Branch</th>
+                                <th>Position</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var emp in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="employee-avatar">
+                                                @emp.FullName.Substring(0, 1)
+                                            </div>
+                                            <strong>@emp.FullName</strong>
+                                        </div>
+                                    </td>
+
+                                    <td><strong>@emp.EmployeeCode</strong></td>
+                                    <td>@emp.Branch</td>
+                                    <td>@emp.Position</td>
+                                    <td>@emp.Email</td>
+
+                                    <td>
+                                        <span class="status-badge
+                                                            @(emp.Status == "Active" ? "status-active" :
+                                                                                                                                          emp.Status == "On Leave" ? "status-inactive" :
+                                                                                                                                          "status-pending")">
+                                                                                                                                                         @emp.Status
+                                                                                                                                                     </span>
+                                                                                                                                                 </td>
+
+                                    <td>
+                                        @(emp.LastLogin == DateTime.MinValue
+                                                                        ? "Never"
+                                                                        : emp.LastLogin.ToString("dd MMM yyyy"))
+                            </td>
+
+                                    <td>
+                                        <div class="action-buttons">
+                                            <a asp-action="ViewEmployee"
+                                               asp-route-code="@emp.EmployeeCode"
+                                               class="btn-action btn-view">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+
+                                            <a asp-action="EditEmployee"
+                                               asp-route-code="@emp.EmployeeCode"
+                                               class="btn-action btn-edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+
+                                            <a asp-action="ResetPassword"
+                                               asp-route-code="@emp.EmployeeCode"
+                                               class="btn-action btn-reset"
+                                               onclick="return confirm('Reset password for @emp.EmployeeCode?');">
+                                                <i class="fas fa-key"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">No employees found.</div>
+            }
+        </div>
+    </div>
+</div>

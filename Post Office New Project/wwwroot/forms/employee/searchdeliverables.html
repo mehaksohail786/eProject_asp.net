@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Deliverables | TARS E-Post Office</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --accent-purple: #8b5cf6;
+        }
+        
+        body {
+            background: #f8fafc;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .search-container {
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+        
+        .search-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .search-header {
+            background: linear-gradient(135deg, var(--accent-purple), #7c3aed);
+            color: white;
+            padding: 25px 30px;
+        }
+        
+        .search-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .search-body {
+            padding: 30px;
+        }
+        
+        .filters-section {
+            background: #faf5ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #e9d5ff;
+        }
+        
+        .advanced-filters {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px dashed #cbd5e1;
+        }
+        
+        .results-section {
+            margin-top: 30px;
+        }
+        
+        .results-count {
+            background: #e0f2fe;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .result-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .result-card:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.1);
+        }
+        
+        .result-id {
+            font-weight: bold;
+            color: var(--accent-purple);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .export-options {
+            background: #f0f9ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <div class="search-card">
+            <!-- Header -->
+            <div class="search-header">
+                <h1>
+                    <i class="fas fa-search"></i>
+                    Advanced Search - Deliverables
+                    <span class="badge bg-light text-purple ms-2">Employee Access</span>
+                </h1>
+                <p class="mb-0">Search across all deliveries with multiple filters</p>
+            </div>
+            
+            <!-- Body -->
+            <div class="search-body">
+                <!-- Search Filters -->
+                <div class="filters-section">
+                    <h5 class="mb-4">
+                        <i class="fas fa-filter me-2"></i>
+                        Search Filters
+                    </h5>
+                    
+                    <form id="searchForm">
+                        <div class="row g-3">
+                            <!-- Quick Search -->
+                            <div class="col-md-8">
+                                <label class="form-label">Quick Search</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       placeholder="Search by Delivery ID, Customer Name, Mobile, etc.">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Service Type</label>
+                                <select class="form-select">
+                                    <option value="">All Types</option>
+                                    <option>Parcel</option>
+                                    <option>Letter</option>
+                                    <option>Speed Post</option>
+                                    <option>Courier</option>
+                                    <option>VPP</option>
+                                    <option>Money Order</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Date Range -->
+                            <div class="col-md-6">
+                                <label class="form-label">From Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">To Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            
+                            <!-- Status & Branch -->
+                            <div class="col-md-4">
+                                <label class="form-label">Status</label>
+                                <select class="form-select">
+                                    <option value="">All Status</option>
+                                    <option>Pending</option>
+                                    <option>Processing</option>
+                                    <option>In Transit</option>
+                                    <option>Delivered</option>
+                                    <option>Returned</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">From Branch</label>
+                                <select class="form-select">
+                                    <option value="">All Branches</option>
+                                    <option>Mumbai Central</option>
+                                    <option>Delhi North</option>
+                                    <option>Bangalore South</option>
+                                    <option>Chennai East</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">To Branch</label>
+                                <select class="form-select">
+                                    <option value="">All Branches</option>
+                                    <option>Mumbai Central</option>
+                                    <option>Delhi North</option>
+                                    <option>Bangalore South</option>
+                                    <option>Chennai East</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Advanced Filters Toggle -->
+                        <div class="text-center mt-4">
+                            <button type="button" class="btn btn-sm btn-outline-purple" 
+                                    onclick="toggleAdvancedFilters()">
+                                <i class="fas fa-sliders-h me-2"></i>
+                                Advanced Filters
+                            </button>
+                        </div>
+                        
+                        <!-- Advanced Filters (Initially Hidden) -->
+                        <div class="advanced-filters" id="advancedFilters" style="display: none;">
+                            <h6 class="mb-3">
+                                <i class="fas fa-cog me-2"></i>
+                                Advanced Search Options
+                            </h6>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <label class="form-label">Weight Range (g)</label>
+                                    <input type="text" class="form-control" placeholder="e.g., 100-500">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Amount Range (₹)</label>
+                                    <input type="text" class="form-control" placeholder="e.g., 100-1000">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Payment Status</label>
+                                    <select class="form-select">
+                                        <option value="">Any</option>
+                                        <option>Paid</option>
+                                        <option>Pending</option>
+                                        <option>VPP - To Collect</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Entered By Employee</label>
+                                    <select class="form-select">
+                                        <option value="">Any Employee</option>
+                                        <option>EMP00121</option>
+                                        <option>EMP00122</option>
+                                        <option>EMP00123</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Sender City</label>
+                                    <input type="text" class="form-control" placeholder="Sender city">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Receiver City</label>
+                                    <input type="text" class="form-control" placeholder="Receiver city">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Search Actions -->
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-purple w-100">
+                                    <i class="fas fa-search me-2"></i>Search Deliverables
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="button" class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+                                    <i class="fas fa-redo me-2"></i>Reset Filters
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Search Results -->
+                <div class="results-section" id="searchResults" style="display: none;">
+                    <div class="results-count">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-list me-2"></i>
+                                    Search Results: <span class="text-primary">8</span> deliveries found
+                                </h5>
+                                <small class="text-muted">Showing 1-8 of 8 results</small>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-sm btn-outline-primary me-2">
+                                    <i class="fas fa-sort me-1"></i>Sort
+                                </button>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-filter me-1"></i>Filter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Results List -->
+                    <div id="resultsList">
+                        <div class="result-card">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <span class="result-id">PK789456123</span>
+                                    <div class="small text-muted">Parcel • 2.5 kg</div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="small text-muted">Sender</div>
+                                    <strong>Rajesh Kumar</strong>
+                                    <div class="small">Mumbai → Delhi</div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="small text-muted">Posted</div>
+                                    <strong>2024-03-15</strong>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="small text-muted">Status</div>
+                                    <span class="badge bg-info">In Transit</span>
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="result-card">
+                            <div class="row align-items-center">
+                                <div class="col-md-3">
+                                    <span class="result-id">LT321654987</span>
+                                    <div class="small text-muted">Registered Letter • 50g</div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="small text-muted">Sender</div>
+                                    <strong>Sunita Patel</strong>
+                                    <div class="small">Delhi → Bangalore</div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="small text-muted">Posted</div>
+                                    <strong>2024-03-14</strong>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="small text-muted">Status</div>
+                                    <span class="badge bg-success">Delivered</span>
+                                </div>
+                                <div class="col-md-2 text-end">
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Add more result cards as needed -->
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                
+                <!-- Export Options -->
+                <div class="export-options">
+                    <h6 class="mb-3">
+                        <i class="fas fa-download me-2"></i>
+                        Export Options
+                    </h6>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <button class="btn btn-outline-primary w-100">
+                                <i class="fas fa-file-excel me-2"></i>Excel
+                            </button>
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-outline-primary w-100">
+                                <i class="fas fa-file-pdf me-2"></i>PDF
+                            </button>
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-outline-primary w-100">
+                                <i class="fas fa-file-csv me-2"></i>CSV
+                            </button>
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-outline-primary w-100">
+                                <i class="fas fa-print me-2"></i>Print
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle advanced filters
+        function toggleAdvancedFilters() {
+            const filters = document.getElementById('advancedFilters');
+            const btn = event.currentTarget;
+            
+            if (filters.style.display === 'none') {
+                filters.style.display = 'block';
+                btn.innerHTML = '<i class="fas fa-times me-2"></i>Hide Advanced Filters';
+            } else {
+                filters.style.display = 'none';
+                btn.innerHTML = '<i class="fas fa-sliders-h me-2"></i>Advanced Filters';
+            }
+        }
+        
+        // Reset all filters
+        function resetFilters() {
+            document.getElementById('searchForm').reset();
+            document.getElementById('advancedFilters').style.display = 'none';
+            document.getElementById('searchResults').style.display = 'none';
+        }
+        
+        // Form submission
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Searching...';
+            
+            // Simulate search
+            setTimeout(() => {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                
+                // Show results
+                document.getElementById('searchResults').style.display = 'block';
+                
+                // Scroll to results
+                document.getElementById('searchResults').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+                
+                // Show success
+                alert('Search completed! Found 8 matching deliveries.');
+            }, 1500);
+        });
+        
+        // View/Edit buttons in results
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.btn-outline-primary')) {
+                const card = e.target.closest('.result-card');
+                const deliveryId = card.querySelector('.result-id').textContent;
+                alert(`Viewing details for: ${deliveryId}`);
+            }
+            
+            if (e.target.closest('.btn-outline-warning')) {
+                const card = e.target.closest('.result-card');
+                const deliveryId = card.querySelector('.result-id').textContent;
+                alert(`Opening edit form for: ${deliveryId}`);
+            }
+        });
+        
+        // Initialize with some search results
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-show some example results
+            setTimeout(() => {
+                document.getElementById('searchResults').style.display = 'block';
+            }, 500);
+        });
+    </script>
+    
+    <style>
+        .btn-purple {
+            background: linear-gradient(135deg, var(--accent-purple), #7c3aed);
+            border: none;
+            color: white;
+        }
+        
+        .btn-outline-purple {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+        
+        .btn-outline-purple:hover {
+            background: var(--accent-purple);
+            color: white;
+        }
+        
+        .text-purple {
+            color: var(--accent-purple);
+        }
+    </style>
+</body>
+</html>

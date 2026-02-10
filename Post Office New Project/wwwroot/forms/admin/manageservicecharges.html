@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Service Charges | TARS E-Post Office</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --accent-amber: #f59e0b;
+        }
+        
+        body {
+            background: #f8fafc;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .charges-management-container {
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+        
+        .charges-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .charges-header {
+            background: linear-gradient(135deg, var(--accent-amber), #d97706);
+            color: white;
+            padding: 25px 30px;
+        }
+        
+        .charges-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .charges-body {
+            padding: 30px;
+        }
+        
+        .admin-warning {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .service-tabs {
+            display: flex;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+        
+        .service-tab {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: #6b7280;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        
+        .service-tab.active {
+            color: var(--accent-amber);
+            border-bottom-color: var(--accent-amber);
+            background: #fffbeb;
+        }
+        
+        .charges-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        .charges-table th {
+            background: #fffbeb;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent-amber);
+            border-bottom: 2px solid #fcd34d;
+        }
+        
+        .charges-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .charges-table tr:hover {
+            background: #fffbeb;
+        }
+        
+        .charge-input {
+            width: 100px;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .effective-date {
+            width: 150px;
+        }
+        
+        .btn-update {
+            background: linear-gradient(135deg, var(--accent-amber), #d97706);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 6px;
+        }
+        
+        .bulk-update-section {
+            background: #f0f9ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px dashed #dbeafe;
+        }
+        
+        .history-section {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="charges-management-container">
+        <div class="charges-card">
+            <!-- Header -->
+            <div class="charges-header">
+                <h1>
+                    <i class="fas fa-money-bill-wave"></i>
+                    Manage Service Charges
+                    <span class="badge bg-light text-warning ms-2">Admin Only</span>
+                </h1>
+                <p class="mb-0">Organization Head exclusive: Modify postal service charges</p>
+            </div>
+            
+            <!-- Body -->
+            <div class="charges-body">
+                <!-- Admin Warning -->
+                <div class="admin-warning">
+                    <i class="fas fa-exclamation-triangle fa-2x text-warning"></i>
+                    <div>
+                        <h5 class="mb-2">Admin Privilege Required</h5>
+                        <p class="mb-0">
+                            <strong>Only Organization Head can modify service charges.</strong>
+                            Changes will affect all future deliveries. Review carefully before updating.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Service Tabs -->
+                <div class="service-tabs">
+                    <button class="service-tab active" onclick="showService('parcel')">
+                        <i class="fas fa-box me-2"></i>Parcel Charges
+                    </button>
+                    <button class="service-tab" onclick="showService('letter')">
+                        <i class="fas fa-envelope me-2"></i>Letter Charges
+                    </button>
+                    <button class="service-tab" onclick="showService('speed')">
+                        <i class="fas fa-shipping-fast me-2"></i>Speed Post
+                    </button>
+                    <button class="service-tab" onclick="showService('courier')">
+                        <i class="fas fa-truck me-2"></i>Courier
+                    </button>
+                    <button class="service-tab" onclick="showService('vpp')">
+                        <i class="fas fa-money-bill me-2"></i>VPP
+                    </button>
+                </div>
+                
+                <!-- Parcel Charges Table -->
+                <div id="parcelCharges" class="service-section">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4>
+                            <i class="fas fa-box text-warning me-2"></i>
+                            Parcel Delivery Charges
+                        </h4>
+                        <button class="btn btn-sm btn-outline-warning" onclick="addNewRow()">
+                            <i class="fas fa-plus me-1"></i>Add Row
+                        </button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="charges-table">
+                            <thead>
+                                <tr>
+                                    <th>Weight Range (grams)</th>
+                                    <th>Local (₹)</th>
+                                    <th>National (₹)</th>
+                                    <th>International (₹)</th>
+                                    <th>Effective From</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <input type="text" 
+                                               class="form-control charge-input" 
+                                               value="0-50">
+                                    </td>
+                                    <td>
+                                        <input type="number" 
+                                               class="form-control charge-input" 
+                                               value="10" 
+                                               min="0">
+                                    </td>
+                                    <td>
+                                        <input type="number" 
+                                               class="form-control charge-input" 
+                                               value="25" 
+                                               min="0">
+                                    </td>
+                                    <td>
+                                        <input type="number" 
+                                               class="form-control charge-input" 
+                                               value="100" 
+                                               min="0">
+                                    </td>
+                                    <td>
+                                        <input type="date" 
+                                               class="form-control effective-date" 
+                                               value="2024-03-01">
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-update">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger ms-1">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input type="text" 
+                                               class="form-control charge-input" 
+                                               value="51-200">
+                                    </td>
+                                    <td>
+                                        <input type="number" 
+                                               class="form-control charge-input" 
+                                               value="25" 
+                                               min="0">
+                                    </td>
+                                    <td>
+                                        <input type="number" 
+                                               class="form-control charge-input" 
+                                               value="40" 
+                                               min="0">
+                                    </td>
+                                    <td>
+                                        <input type="number" 
+                                               class="form-control charge-input" 
+                                               value="150" 
+                                               min="0">
+                                    </td>
+                                    <td>
+                                        <input type="date" 
+                                               class="form-control effective-date" 
+                                               value="2024-03-01">
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-update">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger ms-1">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Add more rows as needed -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Additional Charges -->
+                <div class="bulk-update-section">
+                    <h5 class="mb-3">
+                        <i class="fas fa-sliders-h text-warning me-2"></i>
+                        Additional Service Charges
+                    </h5>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Insurance Charge (₹)</label>
+                            <input type="number" class="form-control" value="50" min="0">
+                            <small class="text-muted">Up to ₹5,000 coverage</small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Signature Required (₹)</label>
+                            <input type="number" class="form-control" value="30" min="0">
+                            <small class="text-muted">Delivery confirmation</small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">SMS Updates (₹)</label>
+                            <input type="number" class="form-control" value="10" min="0">
+                            <small class="text-muted">Real-time tracking</small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Fragile Handling (₹)</label>
+                            <input type="number" class="form-control" value="50" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Express Delivery (%)</label>
+                            <input type="number" class="form-control" value="50" min="0" max="200">
+                            <small class="text-muted">Percentage of base charges</small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Return Receipt (₹)</label>
+                            <input type="number" class="form-control" value="20" min="0">
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button class="btn btn-warning" onclick="updateAdditionalCharges()">
+                            <i class="fas fa-save me-2"></i>Update Additional Charges
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Update History -->
+                <div class="history-section">
+                    <h5 class="mb-3">
+                        <i class="fas fa-history text-warning me-2"></i>
+                        Update History
+                    </h5>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Updated By</th>
+                                    <th>Service Type</th>
+                                    <th>Changes Made</th>
+                                    <th>Effective From</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2024-03-10</td>
+                                    <td>Admin (Organization Head)</td>
+                                    <td>Courier Charges</td>
+                                    <td>Increased by 10%</td>
+                                    <td>2024-04-01</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-02-15</td>
+                                    <td>Admin (Organization Head)</td>
+                                    <td>Parcel Charges</td>
+                                    <td>Updated weight brackets</td>
+                                    <td>2024-03-01</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-20</td>
+                                    <td>Admin (Organization Head)</td>
+                                    <td>VPP Service</td>
+                                    <td>Added international rates</td>
+                                    <td>2024-02-01</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Bulk Update -->
+                <div class="mt-4 p-3 bg-light border rounded">
+                    <h6 class="mb-3">
+                        <i class="fas fa-bullhorn text-warning me-2"></i>
+                        Bulk Update Notice
+                    </h6>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Increase All Charges by (%)</label>
+                            <input type="number" class="form-control" placeholder="Percentage" min="0" max="100">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Effective From</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-warning w-100">
+                                <i class="fas fa-calculator me-2"></i>Apply Bulk Update
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Final Actions -->
+                <div class="d-flex justify-content-between mt-4">
+                    <button class="btn btn-outline-secondary">
+                        <i class="fas fa-download me-2"></i>Export Charges
+                    </button>
+                    <div>
+                        <button class="btn btn-outline-warning me-3" onclick="previewChanges()">
+                            <i class="fas fa-eye me-2"></i>Preview Changes
+                        </button>
+                        <button class="btn btn-warning" onclick="saveAllChanges()">
+                            <i class="fas fa-save me-2"></i>Save All Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show different service tables
+        function showService(service) {
+            // Update tabs
+            document.querySelectorAll('.service-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Show selected service table
+            document.querySelectorAll('.service-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(service + 'Charges').style.display = 'block';
+        }
+        
+        // Add new row to charges table
+        function addNewRow() {
+            const table = document.querySelector('.charges-table tbody');
+            const newRow = document.createElement('tr');
+            
+            newRow.innerHTML = `
+                <td>
+                    <input type="text" 
+                           class="form-control charge-input" 
+                           placeholder="e.g., 1001-2000">
+                </td>
+                <td>
+                    <input type="number" 
+                           class="form-control charge-input" 
+                           value="0" 
+                           min="0">
+                </td>
+                <td>
+                    <input type="number" 
+                           class="form-control charge-input" 
+                           value="0" 
+                           min="0">
+                </td>
+                <td>
+                    <input type="number" 
+                           class="form-control charge-input" 
+                           value="0" 
+                           min="0">
+                </td>
+                <td>
+                    <input type="date" 
+                           class="form-control effective-date">
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-update" onclick="saveRow(this)">
+                        <i class="fas fa-save"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger ms-1" onclick="deleteRow(this)">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            
+            table.appendChild(newRow);
+        }
+        
+        // Save individual row
+        function saveRow(button) {
+            const row = button.closest('tr');
+            const weight = row.querySelector('td:nth-child(1) input').value;
+            const local = row.querySelector('td:nth-child(2) input').value;
+            const national = row.querySelector('td:nth-child(3) input').value;
+            const international = row.querySelector('td:nth-child(4) input').value;
+            const effective = row.querySelector('td:nth-child(5) input').value;
+            
+            if (!weight || !local || !national || !international || !effective) {
+                alert('Please fill all fields in the row');
+                return;
+            }
+            
+            alert(`Saved charges for ${weight}g:\nLocal: ₹${local}\nNational: ₹${national}\nInternational: ₹${international}\nEffective: ${effective}`);
+        }
+        
+        // Delete row
+        function deleteRow(button) {
+            if (confirm('Delete this charge entry?')) {
+                const row = button.closest('tr');
+                row.remove();
+            }
+        }
+        
+        // Update additional charges
+        function updateAdditionalCharges() {
+            const insurance = document.querySelector('.bulk-update-section input:nth-child(1)').value;
+            const signature = document.querySelector('.bulk-update-section input:nth-child(2)').value;
+            const sms = document.querySelector('.bulk-update-section input:nth-child(3)').value;
+            
+            alert(`Updated additional charges:\nInsurance: ₹${insurance}\nSignature: ₹${signature}\nSMS Updates: ₹${sms}`);
+        }
+        
+        // Preview all changes
+        function previewChanges() {
+            const changes = [];
+            
+            // Collect all charge changes
+            document.querySelectorAll('.charges-table tbody tr').forEach((row, index) => {
+                const weight = row.querySelector('td:nth-child(1) input').value;
+                const local = row.querySelector('td:nth-child(2) input').value;
+                const national = row.querySelector('td:nth-child(3) input').value;
+                const effective = row.querySelector('td:nth-child(5) input').value;
+                
+                if (weight) {
+                    changes.push(`${weight}g: Local ₹${local}, National ₹${national} (Effective ${effective})`);
+                }
+            });
+            
+            if (changes.length > 0) {
+                alert('Preview of changes:\n\n' + changes.join('\n'));
+            } else {
+                alert('No changes to preview');
+            }
+        }
+        
+        // Save all changes
+        function saveAllChanges() {
+            if (confirm('Save all service charge changes?\n\nThis will affect all future deliveries.')) {
+                // Show loading
+                const saveBtn = event.currentTarget;
+                const originalText = saveBtn.innerHTML;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...';
+                saveBtn.disabled = true;
+                
+                // Simulate API save
+                setTimeout(() => {
+                    // Reset button
+                    saveBtn.innerHTML = originalText;
+                    saveBtn.disabled = false;
+                    
+                    // Show success
+                    alert('All service charges updated successfully!\n\nChanges will be effective from the specified dates.');
+                }, 2000);
+            }
+        }
+        
+        // Initialize with some data
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date as default for new entries
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('.effective-date').forEach(input => {
+                if (!input.value) {
+                    input.value = today;
+                }
+            });
+        });
+    </script>
+    
+    <style>
+        .btn-warning {
+            background: linear-gradient(135deg, var(--accent-amber), #d97706);
+            border: none;
+            color: white;
+        }
+        
+        .btn-outline-warning {
+            border-color: var(--accent-amber);
+            color: var(--accent-amber);
+        }
+        
+        .btn-outline-warning:hover {
+            background: var(--accent-amber);
+            color: white;
+        }
+        
+        .text-warning {
+            color: var(--accent-amber);
+        }
+    </style>
+</body>
+</html>

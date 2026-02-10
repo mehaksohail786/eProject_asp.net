@@ -1,0 +1,400 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- LEFT CONTENT -->
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="fw-bold mb-3">
+                        Smart & Secure <span class="text-warning">Postal Delivery</span> System
+                    </h1>
+                    <p class="mb-4">
+                        Track your deliveries, calculate charges, and access postal services
+                        online with complete transparency and enterprise-grade security.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#track" class="btn btn-light btn-lg">
+                            <i class="fas fa-search-location me-2"></i>Track Delivery
+                        </a>
+                        <a href="#services" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-concierge-bell me-2"></i>View Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT TRACK FORM -->
+            <div class="col-lg-5 offset-lg-1 mt-5 mt-lg-0">
+                <div class="track-card reveal">
+                    <h5 class="mb-4 fw-semibold">
+                        <i class="fas fa-bolt text-warning me-2"></i>Quick Track
+                    </h5>
+
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Delivery Number</label>
+                            <input type="text" class="form-control form-control-lg"
+                                   placeholder="Enter delivery number" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small text-muted">Contact Number</label>
+                            <input type="tel" class="form-control form-control-lg"
+                                   placeholder="Registered contact number" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-search me-2"></i>Track Status
+                        </button>
+
+                        <small class="text-muted d-block mt-3 text-center">
+                            <i class="fas fa-shield-alt me-1"></i>Verification required for security
+                        </small>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 📦 SERVICES SECTION -->
+<section class="py-5 reveal" id="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <p>Comprehensive postal solutions designed for modern businesses and individuals</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="service-card reveal">
+                    <i class="fa-solid fa-box"></i>
+                    <h5>Send Parcel</h5>
+                    <p class="text-muted">Book parcels online with real-time tracking and insurance options.</p>
+                    <a href="login.html" class="text-decoration-none small fw-semibold">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="service-card reveal">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <h5>Send Letter</h5>
+                    <p class="text-muted">Registered & normal letters with delivery confirmation.</p>
+                    <a href="login.html" class="text-decoration-none small fw-semibold">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="service-card reveal">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h5>Track Item</h5>
+                    <p class="text-muted">Real-time tracking with status updates and estimated delivery.</p>
+                    <a href="#" class="text-decoration-none small fw-semibold">Learn More →</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="service-card reveal">
+                    <i class="fa-solid fa-calculator"></i>
+                    <h5>Calculate Charges</h5>
+                    <p class="text-muted">Instant estimates for postage based on weight and destination.</p>
+                    <a href="#" class="text-decoration-none small fw-semibold">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 📍 TRACK DELIVERY SECTION -->
+<section id="track" class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Track Your Delivery</h2>
+            <p>Monitor your shipment's journey with real-time updates and notifications</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 reveal">
+                <div class="track-card">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Delivery Number</label>
+                            <input type="text" class="form-control" placeholder="Enter 13-digit delivery number">
+                            <small class="text-muted">Find this on your receipt or email confirmation</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Contact Number</label>
+                            <input type="tel" class="form-control" placeholder="Registered contact number">
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-lg w-100" onclick="showTrackingResult()">
+                            <i class="fas fa-search me-2"></i>Track Delivery
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRACK RESULT -->
+        <div class="row justify-content-center mt-5">
+            <div class="col-lg-10 reveal">
+                <div class="status-card" id="trackingResult" style="display: none;">
+                    <h5 class="mb-4">
+                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                        Delivery Status: <span class="text-warning">In Transit</span>
+                    </h5>
+
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <p class="mb-1 small text-muted">Delivery Number</p>
+                            <p class="fw-semibold">PK789456123789</p>
+                        </div>
+                        <div class="col-md-4">
+                            <p class="mb-1 small text-muted">Current Location</p>
+                            <p class="fw-semibold">Regional Sorting Center</p>
+                        </div>
+                        <div class="col-md-4">
+                            <p class="mb-1 small text-muted">Estimated Delivery</p>
+                            <p class="fw-semibold">Dec 28, 2026</p>
+                        </div>
+                    </div>
+
+                    <ul class="status-timeline">
+                        <li class="completed">
+                            <span>Posted</span>
+                            <small>Dec 22, 2026 • Collected from source office</small>
+                        </li>
+                        <li class="completed">
+                            <span>Processing</span>
+                            <small>Dec 23, 2026 • Sorting at origin facility</small>
+                        </li>
+                        <li class="active">
+                            <span>In Transit</span>
+                            <small>Dec 24, 2026 • On the way to destination</small>
+                        </li>
+                        <li>
+                            <span>Out for Delivery</span>
+                            <small>Awaiting final delivery assignment</small>
+                        </li>
+                        <li>
+                            <span>Delivered</span>
+                            <small>Delivered to recipient with confirmation</small>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 💰 CHARGES CALCULATOR -->
+<section id="charges" class="py-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Calculate Postal Charges</h2>
+            <p>Instant estimates based on service type, weight, and destination</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 reveal">
+                <div class="charge-card">
+                    <form id="chargeForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Service Type</label>
+                                <select class="form-select" id="serviceType" required>
+                                    <option value="">Select service</option>
+                                    <option value="normal">Normal Post</option>
+                                    <option value="speed">Speed Post</option>
+                                    <option value="courier">Express Courier</option>
+                                    <option value="vpp">Value Payable Post (VPP)</option>
+                                    <option value="money">Money Order</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Weight (in grams)</label>
+                                <input type="number" class="form-control" id="weight"
+                                       placeholder="Enter weight" required>
+                                <small class="text-muted">Minimum charge applies for first 50g</small>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Destination Type</label>
+                                <select class="form-select" id="distance">
+                                    <option value="local">Local (Within City)</option>
+                                    <option value="national">National</option>
+                                    <option value="international">International</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Additional Services</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="insurance">
+                                    <label class="form-check-label" for="insurance">
+                                        Insurance Coverage
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="signature">
+                                    <label class="form-check-label" for="signature">
+                                        Signature Required
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-lg w-100 mt-3"
+                                onclick="calculateCharges()">
+                            <i class="fas fa-calculator me-2"></i>Calculate Charges
+                        </button>
+                    </form>
+
+                    <!-- RESULT -->
+                    <div id="chargeResult" class="mt-4 d-none">
+                        <h5 class="mb-3">Estimated Charges</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p class="mb-2">
+                                    <strong>Base Charge:</strong>
+                                    <span id="baseAmount" class="float-end">Rs. 0</span>
+                                </p>
+                                <p class="mb-2">
+                                    <strong>Weight Charge:</strong>
+                                    <span id="weightAmount" class="float-end">Rs. 0</span>
+                                </p>
+                                <p class="mb-2">
+                                    <strong>Distance Surcharge:</strong>
+                                    <span id="distanceAmount" class="float-end">Rs. 0</span>
+                                </p>
+                                <hr>
+                                <p class="mb-2 fw-bold">
+                                    <strong>Total Amount:</strong>
+                                    <span id="amount" class="float-end fs-5 text-primary">Rs. 0</span>
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="alert alert-info">
+                                    <small class="text-muted" id="paymentNote"></small>
+                                </div>
+                                <button class="btn btn-outline-primary w-100 mt-2">
+                                    <i class="fas fa-print me-2"></i>Print Estimate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 🏛️ PIN CODE SEARCH -->
+<section id="pin-search" class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Find Branch & Pin Code</h2>
+            <p>Locate postal branches and contact details nationwide</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 reveal">
+                <div class="search-card">
+                    <form id="pinSearchForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Search By City</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-city"></i></span>
+                                    <input type="text" class="form-control" id="searchCity"
+                                           placeholder="Enter city name">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Or Search By Pin Code</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-map-pin"></i></span>
+                                    <input type="text" class="form-control" id="searchPin"
+                                           placeholder="Enter 5-digit pin code">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-lg w-100"
+                                onclick="searchBranch()">
+                            <i class="fas fa-search me-2"></i>Search Branches
+                        </button>
+                    </form>
+
+                    <!-- SEARCH RESULTS -->
+                    <div id="searchResults" class="mt-4 d-none">
+                        <h5 class="mb-3">Branches Found</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>City</th>
+                                        <th>Pin Code</th>
+                                        <th>Contact</th>
+                                        <th>Hours</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="branchList">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 🏆 WHY CHOOSE US -->
+<section class="py-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Why Choose E-Post Office</h2>
+            <p>Trusted by thousands for reliable postal and delivery services</p>
+        </div>
+
+        <div class="row text-center">
+            <div class="col-md-4 mb-4 reveal">
+                <div class="p-4">
+                    <div class="rounded-circle bg-primary bg-opacity-10 d-inline-flex p-4 mb-3">
+                        <i class="fa-solid fa-shield-halved fa-2x text-primary"></i>
+                    </div>
+                    <h5>Secure & Reliable</h5>
+                    <p class="text-muted">Enterprise-grade security with encrypted tracking and delivery confirmation.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4 reveal">
+                <div class="p-4">
+                    <div class="rounded-circle bg-warning bg-opacity-10 d-inline-flex p-4 mb-3">
+                        <i class="fa-solid fa-clock fa-2x text-warning"></i>
+                    </div>
+                    <h5>Fast Delivery</h5>
+                    <p class="text-muted">Optimized routes and real-time tracking for timely deliveries nationwide.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4 reveal">
+                <div class="p-4">
+                    <div class="rounded-circle bg-success bg-opacity-10 d-inline-flex p-4 mb-3">
+                        <i class="fa-solid fa-user-check fa-2x text-success"></i>
+                    </div>
+                    <h5>User Friendly</h5>
+                    <p class="text-muted">Intuitive interface with 24/7 customer support and easy tracking.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

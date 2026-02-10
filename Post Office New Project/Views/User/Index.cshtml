@@ -1,0 +1,208 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/_userLayout.cshtml";
+
+}
+<!-- 🧩 DASHBOARD CONTENT -->
+<div class="dashboard-container">
+
+    <!-- WELCOME BANNER -->
+    <div class="welcome-banner">
+        <h1>Welcome to Your Dashboard</h1>
+        <p>Manage all your postal services, track deliveries, and access exclusive features from one convenient location.</p>
+        <div class="stats-badge">
+            <i class="fas fa-star me-2"></i>Premium Customer Since 2024
+        </div>
+    </div>
+
+    <!-- QUICK STATS -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));">
+                <i class="fas fa-box"></i>
+            </div>
+            <div class="stat-info">
+                <h3>5</h3>
+                <p>Active Shipments</p>
+                <div class="stat-change up">
+                    <i class="fas fa-arrow-up"></i> 2 this week
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-green), #34d399);">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3>24</h3>
+                <p>Delivered Items</p>
+                <div class="stat-change up">
+                    <i class="fas fa-arrow-up"></i> 8 this month
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-orange), #fbbf24);">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+                <h3>3</h3>
+                <p>Pending Actions</p>
+                <div class="stat-change down">
+                    <i class="fas fa-arrow-down"></i> Need attention
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--accent-purple), #a78bfa);">
+                <i class="fas fa-coins"></i>
+            </div>
+            <div class="stat-info">
+                <h3>₹2,850</h3>
+                <p>Total Savings</p>
+                <div class="stat-change up">
+                    <i class="fas fa-arrow-up"></i> 15% this quarter
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="section-title">
+        <h2>Quick Actions</h2>
+        <span class="text-muted" style="font-size: 0.9rem;">Get things done quickly</span>
+    </div>
+
+    <div class="quick-actions">
+        <div class="action-card">
+            <div class="action-icon" style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));">
+                <i class="fa-solid fa-box"></i>
+            </div>
+            <h5>Send Parcel</h5>
+            <p>Book a parcel delivery online with real-time tracking and insurance options.</p>
+            <button class="action-btn">
+                <i class="fas fa-arrow-right me-1"></i>Proceed
+            </button>
+        </div>
+
+        <div class="action-card">
+            <div class="action-icon" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <h5>Send Letter</h5>
+            <p>Send registered or normal letters with delivery confirmation and tracking.</p>
+            <button class="action-btn">
+                <i class="fas fa-arrow-right me-1"></i>Proceed
+            </button>
+        </div>
+
+        <div class="action-card">
+            <div class="action-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h5>Track Delivery</h5>
+            <p>Track your shipments in real-time with live updates and estimated delivery times.</p>
+            <button class="action-btn">
+                <i class="fas fa-arrow-right me-1"></i>Track
+            </button>
+        </div>
+
+        <div class="action-card">
+            <div class="action-icon" style="background: linear-gradient(135deg, #0ea5e9, #38bdf8);">
+                <i class="fa-solid fa-calculator"></i>
+            </div>
+            <h5>Calculate Charges</h5>
+            <p>Estimate postal charges based on weight, destination, and service type.</p>
+            <button class="action-btn">
+                <i class="fas fa-arrow-right me-1"></i>Calculate
+            </button>
+        </div>
+
+        <div class="action-card">
+            <div class="action-icon" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <h5>My Profile</h5>
+            <p>View or update your profile information, addresses, and notification preferences.</p>
+            <button class="action-btn">
+                <i class="fas fa-arrow-right me-1"></i>View
+            </button>
+        </div>
+
+        <div class="action-card">
+            <div class="action-icon" style="background: linear-gradient(135deg, #ec4899, #f472b6);">
+                <i class="fa-solid fa-history"></i>
+            </div>
+            <h5>History & Invoices</h5>
+            <p>View your shipping history, download invoices, and manage past deliveries.</p>
+            <button class="action-btn">
+                <i class="fas fa-arrow-right me-1"></i>View History
+            </button>
+        </div>
+    </div>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="section-title">
+        <h2>Recent Activity</h2>
+        <span class="text-muted" style="font-size: 0.9rem;">Your latest postal actions</span>
+    </div>
+
+    <div class="activity-card">
+        <ul class="activity-list">
+            <li class="activity-item">
+                <div class="activity-icon" style="background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="activity-content">
+                    <h6>Parcel Shipped Successfully</h6>
+                    <p>Your parcel #PK789456123 has been shipped to Mumbai</p>
+                </div>
+                <span class="activity-time">2 hours ago</span>
+            </li>
+            <li class="activity-item">
+                <div class="activity-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="activity-content">
+                    <h6>Delivery Completed</h6>
+                    <p>Letter #LT321654987 has been delivered successfully</p>
+                </div>
+                <span class="activity-time">Yesterday</span>
+            </li>
+            <li class="activity-item">
+                <div class="activity-icon" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="activity-content">
+                    <h6>Payment Received</h6>
+                    <p>Payment of ₹450 has been received for invoice #INV20240015</p>
+                </div>
+                <span class="activity-time">2 days ago</span>
+            </li>
+            <li class="activity-item">
+                <div class="activity-icon" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">
+                    <i class="fas fa-user-edit"></i>
+                </div>
+                <div class="activity-content">
+                    <h6>Profile Updated</h6>
+                    <p>You updated your contact information</p>
+                </div>
+                <span class="activity-time">3 days ago</span>
+            </li>
+            <li class="activity-item">
+                <div class="activity-icon" style="background: linear-gradient(135deg, #0ea5e9, #38bdf8);">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="activity-content">
+                    <h6>Charge Calculated</h6>
+                    <p>You estimated charges for a 2kg parcel to Delhi</p>
+                </div>
+                <span class="activity-time">1 week ago</span>
+            </li>
+        </ul>
+    </div>

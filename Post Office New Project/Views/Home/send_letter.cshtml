@@ -1,0 +1,86 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = null;
+}
+
+@model Post_Office_New_Project.Models.send_letter
+
+@{
+    ViewBag.Title = "Send Letter";
+}
+
+<h2>Send Letter</h2>
+
+@using (Html.BeginForm("send_letter", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div>
+        @Html.LabelFor(m => m.full_name)
+        @Html.TextBoxFor(m => m.full_name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.full_name)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.mobile_number)
+        @Html.TextBoxFor(m => m.mobile_number, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.mobile_number)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.return_address)
+        @Html.TextAreaFor(m => m.return_address, new { @class = "form-control", rows = 3 })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.complete_address)
+        @Html.TextAreaFor(m => m.complete_address, new { @class = "form-control", rows = 3 })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.city)
+        @Html.TextBoxFor(m => m.city, new { @class = "form-control" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.state)
+        @Html.TextBoxFor(m => m.state, new { @class = "form-control" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.pin_code)
+        @Html.TextBoxFor(m => m.pin_code, new { @class = "form-control" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.weight)
+        @Html.TextBoxFor(m => m.weight, new { @class = "form-control", type = "number" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.number_of_pages)
+        @Html.TextBoxFor(m => m.number_of_pages, new { @class = "form-control", type = "number" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.content_type)
+        @Html.TextBoxFor(m => m.content_type, new { @class = "form-control" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.payment_method)
+        @Html.TextBoxFor(m => m.payment_method, new { @class = "form-control" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Delivery_time)
+        @Html.TextBoxFor(m => m.Delivery_time, new { @class = "form-control", type = "date" })
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Send Letter</button>
+}
+

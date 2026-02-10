@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculate Postal Charges | TARS E-Post Office</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --primary-dark: #1e40af;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-purple: #8b5cf6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .charges-container {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+        
+        .charges-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .charges-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .charges-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .charges-header p {
+            opacity: 0.9;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .charges-body {
+            padding: 40px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-control, .form-select {
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .weight-input {
+            position: relative;
+        }
+        
+        .weight-unit {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+        }
+        
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .service-option {
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .service-option:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        
+        .service-option.active {
+            border-color: var(--primary-blue);
+            background: #eff6ff;
+        }
+        
+        .service-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+        
+        .service-name {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+        
+        .service-desc {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        
+        .btn-calculate {
+            background: linear-gradient(135deg, var(--accent-green), #059669);
+            border: none;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .results-container {
+            background: #f0f9ff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #dbeafe;
+        }
+        
+        .results-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        .total-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .breakdown-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+        
+        .breakdown-label {
+            color: #6b7280;
+        }
+        
+        .breakdown-value {
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .total-breakdown {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            margin-top: 10px;
+            border-top: 2px solid #dbeafe;
+            font-size: 1.1rem;
+        }
+        
+        .vpp-note {
+            background: #fef3c7;
+            border-left: 4px solid var(--accent-orange);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .charges-body {
+                padding: 25px;
+            }
+            
+            .charges-header {
+                padding: 25px;
+            }
+            
+            .charges-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .service-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .service-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="charges-container">
+        <div class="charges-card">
+            <!-- Header -->
+            <div class="charges-header">
+                <h1><i class="fas fa-calculator me-2"></i>Calculate Postal Charges</h1>
+                <p>Get instant estimates based on service type, weight, and destination</p>
+            </div>
+            
+            <!-- Form -->
+            <div class="charges-body">
+                <form id="chargesForm">
+                    <!-- Service Type Selection -->
+                    <div class="mb-4">
+                        <label class="form-label mb-3">
+                            <i class="fas fa-concierge-bell"></i>Select Service Type
+                        </label>
+                        <div class="service-options">
+                            <div class="service-option active" data-service="normal">
+                                <div class="service-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="service-name">Normal Post</div>
+                                <div class="service-desc">Standard delivery</div>
+                            </div>
+                            
+                            <div class="service-option" data-service="speed">
+                                <div class="service-icon">
+                                    <i class="fas fa-shipping-fast"></i>
+                                </div>
+                                <div class="service-name">Speed Post</div>
+                                <div class="service-desc">Priority delivery</div>
+                            </div>
+                            
+                            <div class="service-option" data-service="courier">
+                                <div class="service-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="service-name">Courier</div>
+                                <div class="service-desc">Express service</div>
+                            </div>
+                            
+                            <div class="service-option" data-service="vpp">
+                                <div class="service-icon">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div class="service-name">VPP</div>
+                                <div class="service-desc">Value Payable</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="serviceType" value="normal" required>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <!-- Weight Input -->
+                        <div class="col-md-6">
+                            <label for="weight" class="form-label">
+                                <i class="fas fa-weight-hanging"></i>Weight
+                            </label>
+                            <div class="weight-input">
+                                <input type="number" 
+                                       class="form-control" 
+                                       id="weight" 
+                                       placeholder="Enter weight"
+                                       min="1"
+                                       max="50000"
+                                       required>
+                                <span class="weight-unit">grams</span>
+                            </div>
+                            <small class="text-muted">Minimum charge applies for first 50g</small>
+                        </div>
+                        
+                        <!-- Destination Type -->
+                        <div class="col-md-6">
+                            <label for="destination" class="form-label">
+                                <i class="fas fa-location-dot"></i>Destination Type
+                            </label>
+                            <select class="form-select" id="destination" required>
+                                <option value="local">Local (Within City)</option>
+                                <option value="national" selected>National</option>
+                                <option value="international">International</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Additional Services -->
+                        <div class="col-12 mt-2">
+                            <label class="form-label">
+                                <i class="fas fa-plus-circle"></i>Additional Services
+                            </label>
+                            <div class="row mt-2">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="insurance">
+                                        <label class="form-check-label" for="insurance">
+                                            Insurance Coverage
+                                            <small class="d-block text-muted">Up to ₹5,000 coverage</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="signature">
+                                        <label class="form-check-label" for="signature">
+                                            Signature Required
+                                            <small class="d-block text-muted">Delivery confirmation</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="sms">
+                                        <label class="form-check-label" for="sms">
+                                            SMS Updates
+                                            <small class="d-block text-muted">Real-time tracking</small>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Calculate Button -->
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-calculate">
+                            <i class="fas fa-calculator me-2"></i>Calculate Charges
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Results Section -->
+                <div id="resultsSection" class="results-container" style="display: none;">
+                    <div class="results-header">
+                        <div class="results-title">
+                            <i class="fas fa-file-invoice-dollar me-2"></i>
+                            Estimated Charges
+                        </div>
+                        <div class="total-amount" id="totalAmount">₹0</div>
+                    </div>
+                    
+                    <ul class="breakdown-list">
+                        <li class="breakdown-item">
+                            <span class="breakdown-label">Base Charge</span>
+                            <span class="breakdown-value" id="baseCharge">₹0</span>
+                        </li>
+                        <li class="breakdown-item">
+                            <span class="breakdown-label">Weight Charge</span>
+                            <span class="breakdown-value" id="weightCharge">₹0</span>
+                        </li>
+                        <li class="breakdown-item">
+                            <span class="breakdown-label">Distance Surcharge</span>
+                            <span class="breakdown-value" id="distanceCharge">₹0</span>
+                        </li>
+                        <li class="breakdown-item">
+                            <span class="breakdown-label">Additional Services</span>
+                            <span class="breakdown-value" id="additionalCharge">₹0</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="total-breakdown">
+                        <span class="breakdown-label">Total Amount</span>
+                        <span class="breakdown-value" id="finalTotal">₹0</span>
+                    </div>
+                    
+                    <!-- VPP Note -->
+                    <div id="vppNote" class="vpp-note" style="display: none;">
+                        <i class="fas fa-info-circle text-warning me-2"></i>
+                        <strong>VPP Service Note:</strong> Payment will be collected at the time of delivery at destination address.
+                    </div>
+                    
+                    <!-- Payment Note -->
+                    <div id="paymentNote" class="mt-3 small text-muted">
+                        <i class="fas fa-info-circle text-primary me-1"></i>
+                        <span id="noteText">Full payment required at time of submission</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Service option selection
+        document.querySelectorAll('.service-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove active class from all options
+                document.querySelectorAll('.service-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                
+                // Add active class to clicked option
+                this.classList.add('active');
+                
+                // Update hidden input
+                const serviceType = this.getAttribute('data-service');
+                document.getElementById('serviceType').value = serviceType;
+            });
+        });
+        
+        // Form submission
+        document.getElementById('chargesForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const serviceType = document.getElementById('serviceType').value;
+            const weight = parseFloat(document.getElementById('weight').value);
+            const destination = document.getElementById('destination').value;
+            const insurance = document.getElementById('insurance').checked;
+            const signature = document.getElementById('signature').checked;
+            const sms = document.getElementById('sms').checked;
+            
+            // Validation
+            if (!weight || weight <= 0) {
+                alert('Please enter a valid weight');
+                return;
+            }
+            
+            // Calculate charges
+            calculateCharges(serviceType, weight, destination, insurance, signature, sms);
+        });
+        
+        function calculateCharges(serviceType, weight, destination, insurance, signature, sms) {
+            // Base rates for different services
+            const baseRates = {
+                normal: 5,
+                speed: 10,
+                courier: 15,
+                vpp: 12,
+                money: 8
+            };
+            
+            // Distance multipliers
+            const distanceMultipliers = {
+                local: 1,
+                national: 1.5,
+                international: 3
+            };
+            
+            // Additional services charges
+            const additionalCharges = {
+                insurance: 50,
+                signature: 30,
+                sms: 10
+            };
+            
+            // Calculate base charge
+            const baseRate = baseRates[serviceType] || 5;
+            const distanceMultiplier = distanceMultipliers[destination] || 1;
+            
+            // Weight charge (minimum 50g)
+            const weightInKg = Math.max(weight, 50) / 1000; // Convert to kg
+            const weightCharge = Math.ceil(weightInKg * baseRate * 100); // Charge per 100g
+            
+            // Distance surcharge
+            const distanceSurcharge = destination === 'local' ? 0 : 20 * distanceMultiplier;
+            
+            // Additional services
+            let additionalTotal = 0;
+            if (insurance) additionalTotal += additionalCharges.insurance;
+            if (signature) additionalTotal += additionalCharges.signature;
+            if (sms) additionalTotal += additionalCharges.sms;
+            
+            // Total calculation
+            const total = weightCharge + distanceSurcharge + additionalTotal;
+            
+            // Update UI
+            document.getElementById('baseCharge').textContent = `₹${baseRate * 10}`;
+            document.getElementById('weightCharge').textContent = `₹${weightCharge}`;
+            document.getElementById('distanceCharge').textContent = `₹${distanceSurcharge}`;
+            document.getElementById('additionalCharge').textContent = `₹${additionalTotal}`;
+            document.getElementById('finalTotal').textContent = `₹${total}`;
+            document.getElementById('totalAmount').textContent = `₹${total}`;
+            
+            // Show/hide VPP note
+            const vppNote = document.getElementById('vppNote');
+            if (serviceType === 'vpp') {
+                vppNote.style.display = 'block';
+                document.getElementById('noteText').textContent = 
+                    'Payment will be collected at destination (VPP service)';
+            } else {
+                vppNote.style.display = 'none';
+                document.getElementById('noteText').textContent = 
+                    'Full payment required at time of submission';
+            }
+            
+            // Show results
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('resultsSection').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+        
+        // Initial calculation example
+        setTimeout(() => {
+            // Pre-fill with example data
+            document.getElementById('weight').value = 250;
+            calculateCharges('normal', 250, 'national', true, false, true);
+        }, 500);
+    </script>
+</body>
+</html>

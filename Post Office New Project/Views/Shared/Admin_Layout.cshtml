@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel | TARS E-Post Office</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="~/Admin/assets/css/adashboard.css">
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="admin-logo">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <div class="sidebar-title">
+                <h4>Admin Panel</h4>
+                <small>Organization Head</small>
+            </div>
+        </div>
+
+        <div class="admin-info">
+            <div class="admin-avatar">AH</div>
+            <div class="admin-details">
+                <h5>Organization Head</h5>
+                <p>admin@tarspost.gov</p>
+                <div class="admin-badge">Full Access</div>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-section">
+                <div class="menu-section-title">Dashboard</div>
+                <a href="#" class="menu-item active">
+                    <div class="menu-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <div class="menu-text">Overview</div>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">User Management</div>
+                <a asp-action="create_emp" asp-controller="Admin" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-user-plus"></i></div>
+                    <div class="menu-text">Create Employees</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-users-cog"></i></div>
+                    <div class="menu-text">Manage Employees</div>
+                    <span class="menu-badge">3</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-user-edit"></i></div>
+                    <div class="menu-text">Profile Approvals</div>
+                    <span class="menu-badge">5</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-user-lock"></i></div>
+                    <div class="menu-text">Reset Passwords</div>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">System Configuration</div>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <div class="menu-text">Service Charges</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <div class="menu-text">Pin Code Database</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-building"></i></div>
+                    <div class="menu-text">Branch Management</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-cogs"></i></div>
+                    <div class="menu-text">System Settings</div>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">Reports & Analytics</div>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="menu-text">Delivery Reports</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-chart-pie"></i></div>
+                    <div class="menu-text">Revenue Analytics</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-file-invoice"></i></div>
+                    <div class="menu-text">Financial Reports</div>
+                </a>
+                <a href="#" class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-download"></i></div>
+                    <div class="menu-text">Export Data</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- TOP NAVBAR -->
+        <div class="top-navbar">
+            <div class="page-title">
+                <h1><i class="fas fa-user-shield text-primary"></i> Admin Dashboard</h1>
+                <p>Complete system control and management | Organization Head Access</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="admin-search">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Search employees, deliveries, settings...">
+                </div>
+
+                <div class="admin-controls">
+                    <div class="notification-wrapper">
+                        <button class="btn-icon" onclick="showNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">8</span>
+                        </button>
+                    </div>
+                    <button class="btn-icon" onclick="openSettings()">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button class="btn-icon" onclick="openHelp()">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+            @RenderBody()
+
+        <script src="~/Admin/assets/js/adashboard.js"></script>
+</body>
+</html>

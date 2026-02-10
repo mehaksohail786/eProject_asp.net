@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Service Charges | TARS E-Post Office</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --accent-teal: #14b8a6;
+        }
+        
+        body {
+            background: #f8fafc;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .charges-container {
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+        
+        .charges-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .charges-header {
+            background: linear-gradient(135deg, var(--accent-teal), #0d9488);
+            color: white;
+            padding: 25px 30px;
+        }
+        
+        .charges-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .charges-body {
+            padding: 30px;
+        }
+        
+        .charges-notice {
+            background: #f0f9ff;
+            border-left: 4px solid var(--primary-blue);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        
+        .service-tabs {
+            display: flex;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+        
+        .service-tab {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: #6b7280;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        
+        .service-tab:hover {
+            color: var(--accent-teal);
+        }
+        
+        .service-tab.active {
+            color: var(--accent-teal);
+            border-bottom-color: var(--accent-teal);
+            background: #f0fdfa;
+        }
+        
+        .charges-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .charges-table th {
+            background: #f0fdfa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent-teal);
+            border-bottom: 2px solid #a7f3d0;
+        }
+        
+        .charges-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .charges-table tr:hover {
+            background: #f0fdfa;
+        }
+        
+        .weight-range {
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .charge-amount {
+            font-weight: 600;
+            color: var(--accent-teal);
+        }
+        
+        .effective-date {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        
+        .additional-charges {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .calculator-section {
+            background: #f0f9ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px dashed #dbeafe;
+        }
+    </style>
+</head>
+<body>
+    <div class="charges-container">
+        <div class="charges-card">
+            <!-- Header -->
+            <div class="charges-header">
+                <h1>
+                    <i class="fas fa-money-bill-wave"></i>
+                    Service Charges Lookup
+                    <span class="badge bg-light text-teal ms-2">Employee Access</span>
+                </h1>
+                <p class="mb-0">View current postal service charges (Read-only for employees)</p>
+            </div>
+            
+            <!-- Body -->
+            <div class="charges-body">
+                <!-- Notice -->
+                <div class="charges-notice">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-info-circle text-primary fs-4 me-3"></i>
+                        <div>
+                            <h5 class="mb-2">Important Notice</h5>
+                            <p class="mb-0">
+                                <strong>Employees can only view charges.</strong> Only the Organization Head can modify service charges.
+                                These charges are effective from <strong>March 1, 2024</strong> and are subject to change.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service Tabs -->
+                <div class="service-tabs">
+                    <button class="service-tab active" onclick="showService('parcel')">
+                        <i class="fas fa-box me-2"></i>Parcel Charges
+                    </button>
+                    <button class="service-tab" onclick="showService('letter')">
+                        <i class="fas fa-envelope me-2"></i>Letter Charges
+                    </button>
+                    <button class="service-tab" onclick="showService('speed')">
+                        <i class="fas fa-shipping-fast me-2"></i>Speed Post
+                    </button>
+                    <button class="service-tab" onclick="showService('courier')">
+                        <i class="fas fa-truck me-2"></i>Courier
+                    </button>
+                    <button class="service-tab" onclick="showService('vpp')">
+                        <i class="fas fa-money-bill me-2"></i>VPP
+                    </button>
+                    <button class="service-tab" onclick="showService('money')">
+                        <i class="fas fa-money-check me-2"></i>Money Order
+                    </button>
+                </div>
+                
+                <!-- Parcel Charges Table -->
+                <div id="parcelCharges" class="service-section">
+                    <h4 class="mb-3">
+                        <i class="fas fa-box text-teal me-2"></i>
+                        Parcel Delivery Charges
+                    </h4>
+                    
+                    <div class="table-responsive">
+                        <table class="charges-table">
+                            <thead>
+                                <tr>
+                                    <th>Weight Range</th>
+                                    <th>Local (₹)</th>
+                                    <th>National (₹)</th>
+                                    <th>International (₹)</th>
+                                    <th>Effective From</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="weight-range">0 - 50 grams</td>
+                                    <td class="charge-amount">₹10</td>
+                                    <td class="charge-amount">₹25</td>
+                                    <td class="charge-amount">₹100</td>
+                                    <td class="effective-date">2024-03-01</td>
+                                </tr>
+                                <tr>
+                                    <td class="weight-range">51 - 200 grams</td>
+                                    <td class="charge-amount">₹25</td>
+                                    <td class="charge-amount">₹40</td>
+                                    <td class="charge-amount">₹150</td>
+                                    <td class="effective-date">2024-03-01</td>
+                                </tr>
+                                <tr>
+                                    <td class="weight-range">201 - 500 grams</td>
+                                    <td class="charge-amount">₹40</td>
+                                    <td class="charge-amount">₹60</td>
+                                    <td class="charge-amount">₹200</td>
+                                    <td class="effective-date">2024-03-01</td>
+                                </tr>
+                                <tr>
+                                    <td class="weight-range">501 - 1000 grams</td>
+                                    <td class="charge-amount">₹60</td>
+                                    <td class="charge-amount">₹85</td>
+                                    <td class="charge-amount">₹300</td>
+                                    <td class="effective-date">2024-03-01</td>
+                                </tr>
+                                <tr>
+                                    <td class="weight-range">Each additional kg</td>
+                                    <td class="charge-amount">₹30</td>
+                                    <td class="charge-amount">₹50</td>
+                                    <td class="charge-amount">₹150</td>
+                                    <td class="effective-date">2024-03-01</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Letter Charges Table (Hidden) -->
+                <div id="letterCharges" class="service-section" style="display: none;">
+                    <h4 class="mb-3">
+                        <i class="fas fa-envelope text-teal me-2"></i>
+                        Letter Post Charges
+                    </h4>
+                    <!-- Similar table structure for letters -->
+                </div>
+                
+                <!-- Additional Charges -->
+                <div class="additional-charges">
+                    <h5 class="mb-3">
+                        <i class="fas fa-plus-circle text-teal me-2"></i>
+                        Additional Service Charges
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Insurance:</strong> ₹50 (up to ₹5,000 coverage)
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Signature Required:</strong> ₹30
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>SMS Updates:</strong> ₹10
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Fragile Handling:</strong> ₹50
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Express Delivery:</strong> +50% of base charges
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Return Receipt:</strong> ₹20
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Calculator -->
+                <div class="calculator-section">
+                    <h5 class="mb-3">
+                        <i class="fas fa-calculator text-teal me-2"></i>
+                        Quick Charge Calculator
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">Service Type</label>
+                            <select class="form-select">
+                                <option>Parcel</option>
+                                <option>Registered Letter</option>
+                                <option>Speed Post</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Weight (grams)</label>
+                            <input type="number" class="form-control" value="500" min="1">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Destination</label>
+                            <select class="form-select">
+                                <option>Local</option>
+                                <option selected>National</option>
+                                <option>International</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Estimated Charges</label>
+                            <div class="alert alert-teal mb-0">
+                                <strong>₹60</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button class="btn btn-teal">
+                            <i class="fas fa-calculator me-2"></i>Calculate
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Last Updated Info -->
+                <div class="mt-4 text-center">
+                    <small class="text-muted">
+                        <i class="fas fa-history me-1"></i>
+                        Last updated by <strong>Organization Head</strong> on March 10, 2024
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showService(service) {
+            // Update tabs
+            document.querySelectorAll('.service-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Show selected service table
+            document.querySelectorAll('.service-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            document.getElementById(service + 'Charges').style.display = 'block';
+        }
+        
+        // Initialize calculator
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pre-fill calculator
+            const calculatorBtn = document.querySelector('.calculator-section .btn-teal');
+            calculatorBtn.addEventListener('click', function() {
+                const weight = document.querySelector('.calculator-section input[type="number"]').value;
+                const service = document.querySelector('.calculator-section select').value;
+                
+                // Simple calculation
+                let baseCharge = 0;
+                if (service === 'Parcel') baseCharge = 60;
+                else if (service === 'Registered Letter') baseCharge = 40;
+                else if (service === 'Speed Post') baseCharge = 85;
+                
+                document.querySelector('.calculator-section .alert strong').textContent = `₹${baseCharge}`;
+                alert(`Estimated charges: ₹${baseCharge} for ${weight}g ${service}`);
+            });
+        });
+    </script>
+    
+    <style>
+        .btn-teal {
+            background: linear-gradient(135deg, var(--accent-teal), #0d9488);
+            border: none;
+            color: white;
+        }
+        
+        .alert-teal {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+            color: #065f46;
+        }
+        
+        .text-teal {
+            color: var(--accent-teal);
+        }
+    </style>
+</body>
+</html>

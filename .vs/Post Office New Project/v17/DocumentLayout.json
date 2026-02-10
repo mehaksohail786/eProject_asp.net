@@ -1,0 +1,443 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\home\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\home\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\home\\viewimage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\home\\viewimage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\models\\register.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\models\\register.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\wwwroot\\content\\images\\55d52874-7bff-42d1-919b-0363dc8ed41b images.jfif||{58961B49-13E0-48C0-9258-13CBC4D40279}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\wwwroot\\content\\images\\55d52874-7bff-42d1-919b-0363dc8ed41b images.jfif||{58961B49-13E0-48C0-9258-13CBC4D40279}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\home\\uploadimage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\home\\uploadimage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\admin\\create_emp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\admin\\create_emp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\pcdbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Post Office New Project\\Models\\pcdbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\models\\employee.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\admin\\manageemployees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\admin\\manageemployees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\models\\create_emp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\models\\create_emp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\controllers\\empcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\controllers\\empcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\shared\\admin_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\shared\\admin_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\shared\\_emplayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\shared\\_emplayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\emp\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\emp\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\user\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\user\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\shared\\_userlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\shared\\_userlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|c:\\users\\mehak sohail\\desktop\\post office\\post office new project\\migrations\\20260203123213_sss.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{18B84565-A2EE-4F8C-8C19-AB2D7178BE8C}|Post Office New Project\\Post Office New Project.csproj|solutionrelative:post office new project\\migrations\\20260203123213_sss.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ViewImage.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Home\\ViewImage.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Home\\ViewImage.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Home\\ViewImage.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\Home\\ViewImage.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAADMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T13:05:42.489Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Employee.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\Employee.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Models\\Employee.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\Employee.cs",
+              "RelativeToolTip": "Post Office New Project\\Models\\Employee.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAA1wBIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T09:55:04.554Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Post Office New Project\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAAwF4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T13:01:39.751Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Home\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Home\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Home\\Edit.cshtml*",
+              "RelativeToolTip": "Post Office New Project\\Views\\Home\\Edit.cshtml*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T13:10:11.508Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Post Office New Project\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAqwCUAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T12:09:55.887Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\User.cs",
+              "RelativeToolTip": "Post Office New Project\\Models\\User.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwBYAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T12:23:30.818Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "create_emp.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Admin\\create_emp.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Admin\\create_emp.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Admin\\create_emp.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\Admin\\create_emp.cshtml",
+              "ViewState": "AgIAAMwAAAAAAAAAAAAAANYAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T13:33:05.797Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "pcdbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\pcdbContext.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Models\\pcdbContext.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\pcdbContext.cs",
+              "RelativeToolTip": "Post Office New Project\\Models\\pcdbContext.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAUwBgAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T12:23:23.945Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "register.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\register.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Models\\register.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\register.cs",
+              "RelativeToolTip": "Post Office New Project\\Models\\register.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwCMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T09:43:45.476Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "55d52874-7bff-42d1-919b-0363dc8ed41b images.jfif",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\wwwroot\\Content\\Images\\55d52874-7bff-42d1-919b-0363dc8ed41b images.jfif",
+              "RelativeDocumentMoniker": "Post Office New Project\\wwwroot\\Content\\Images\\55d52874-7bff-42d1-919b-0363dc8ed41b images.jfif",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\wwwroot\\Content\\Images\\55d52874-7bff-42d1-919b-0363dc8ed41b images.jfif",
+              "RelativeToolTip": "Post Office New Project\\wwwroot\\Content\\Images\\55d52874-7bff-42d1-919b-0363dc8ed41b images.jfif",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAErSURBVDhPY6AI/P//H8oiHzCCiKVLl5JlUnR0NFg/2ABSAcxSFrAJUJC2gDiHzEqAWAwCTFAaDMQEGRjcjBgZ/CwZGYyUGBhUpCBi6BgZoLhAnfcAAyuDIoOksAKDnCgjAzPQomdvGBi42BgYeLkYGFiZGRg\u002BfYcqhgIUA7bsXw0UYWTgYedn0NcwZfBxDGRQFoNKQoEoD5QBBSgG3Lx0m4GZFWibKAfDizcPGI6c387AzSPDICAozyAqwMegLmfAYKEuD1SJ8DlKGHDwGzOwcRsx/PquxSDMYcLA/EOOQQmoWVlAkEEQaPLvr48Y9p0\u002BAFUNASgG8IiZALExg7C0KQMznxqDioYtA5\u002BQJoOIiBKDtIQqgyC/NIOkqAJUNRKgJB1QJyUOZcDAAABEbJvpq4K3awAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-02-07T12:15:05.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "uploadImage.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Home\\uploadImage.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Home\\uploadImage.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Home\\uploadImage.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\Home\\uploadImage.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T12:40:07.384Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "20260203123213_sss.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Migrations\\20260203123213_sss.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Migrations\\20260203123213_sss.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Migrations\\20260203123213_sss.cs",
+              "RelativeToolTip": "Post Office New Project\\Migrations\\20260203123213_sss.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T12:32:13.208Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "appDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\appDbContext.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Models\\appDbContext.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\appDbContext.cs",
+              "RelativeToolTip": "Post Office New Project\\Models\\appDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T09:41:13.679Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\appsettings.json",
+              "RelativeDocumentMoniker": "Post Office New Project\\appsettings.json",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\appsettings.json",
+              "RelativeToolTip": "Post Office New Project\\appsettings.json",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-21T12:06:00.218Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "create_emp.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\create_emp.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Models\\create_emp.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Models\\create_emp.cs",
+              "RelativeToolTip": "Post Office New Project\\Models\\create_emp.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAxwEkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T09:54:15.949Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T12:19:45.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ManageEmployees.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Admin\\ManageEmployees.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Admin\\ManageEmployees.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Admin\\ManageEmployees.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\Admin\\ManageEmployees.cshtml",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAiwIgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T09:57:24.277Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "empController.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Controllers\\empController.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Controllers\\empController.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Controllers\\empController.cs",
+              "RelativeToolTip": "Post Office New Project\\Controllers\\empController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T12:36:22.751Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "Post Office New Project\\Controllers\\UserController.cs",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Controllers\\UserController.cs",
+              "RelativeToolTip": "Post Office New Project\\Controllers\\UserController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T12:36:30.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\User\\Index.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\User\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\User\\Index.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\User\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T12:37:56.611Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Admin_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Shared\\Admin_Layout.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Shared\\Admin_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Shared\\Admin_Layout.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\Shared\\Admin_Layout.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAIBJwDkAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T12:11:55.554Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\emp\\Index.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\emp\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\emp\\Index.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\emp\\Index.cshtml",
+              "ViewState": "AgIAAOYAAAAAAAAAAAAwwPoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T13:27:22.746Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "_empLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Shared\\_empLayout.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Shared\\_empLayout.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Shared\\_empLayout.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\Shared\\_empLayout.cshtml",
+              "ViewState": "AgIAAFoAAAAAAAAAAIBJwAEAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T13:17:58.362Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Admin\\Index.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Admin\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Admin\\Index.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\Admin\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T12:11:18.558Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T13:31:31.883Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "_userLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Shared\\_userLayout.cshtml",
+              "RelativeDocumentMoniker": "Post Office New Project\\Views\\Shared\\_userLayout.cshtml",
+              "ToolTip": "C:\\Users\\Mehak Sohail\\Desktop\\Post office\\Post Office New Project\\Views\\Shared\\_userLayout.cshtml",
+              "RelativeToolTip": "Post Office New Project\\Views\\Shared\\_userLayout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-21T12:38:39.952Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+﻿@{
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<!-- DASHBOARD CONTENT -->
+<div class="dashboard-content">
+    <!-- ADMIN STATS -->
+    <div class="admin-stats-grid">
+        <div class="admin-stat-card stat-card-1">
+            <div class="stat-header">
+                <div class="stat-title">
+                    <h4>Total Employees</h4>
+                    <div class="stat-value">147</div>
+                    <div class="stat-change up">
+                        <i class="fas fa-arrow-up"></i> 12 this month
+                    </div>
+                </div>
+                <div class="stat-icon-large stat-icon-1">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-stat-card stat-card-2">
+            <div class="stat-header">
+                <div class="stat-title">
+                    <h4>Total Deliveries</h4>
+                    <div class="stat-value">8,542</div>
+                    <div class="stat-change up">
+                        <i class="fas fa-arrow-up"></i> 24% increase
+                    </div>
+                </div>
+                <div class="stat-icon-large stat-icon-2">
+                    <i class="fas fa-box-open"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-stat-card stat-card-3">
+            <div class="stat-header">
+                <div class="stat-title">
+                    <h4>Pending Approvals</h4>
+                    <div class="stat-value">23</div>
+                    <div class="stat-change down">
+                        <i class="fas fa-exclamation-circle"></i> Needs attention
+                    </div>
+                </div>
+                <div class="stat-icon-large stat-icon-3">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-stat-card stat-card-4">
+            <div class="stat-header">
+                <div class="stat-title">
+                    <h4>Total Revenue</h4>
+                    <div class="stat-value">₹4.2M</div>
+                    <div class="stat-change up">
+                        <i class="fas fa-arrow-up"></i> 18% growth
+                    </div>
+                </div>
+                <div class="stat-icon-large stat-icon-4">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Delivery Trends</h3>
+                <select class="form-select" style="width: 150px;">
+                    <option>Last 7 Days</option>
+                    <option>Last 30 Days</option>
+                    <option>Last Quarter</option>
+                    <option>Last Year</option>
+                </select>
+            </div>
+            <div class="chart-container">
+                <canvas id="deliveryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Service Distribution</h3>
+            </div>
+            <div class="chart-container">
+                <canvas id="serviceChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ADMIN ACTIONS -->
+    <div class="section-title">
+        <h2>Admin Actions</h2>
+        <small class="text-muted">Organization Head exclusive controls</small>
+    </div>
+
+    <div class="admin-actions-grid">
+        <div class="admin-action-card" onclick="openCreateEmployee()">
+            <div class="action-card-header">
+                <div class="admin-action-icon icon-1">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h5>Create Employee Account</h5>
+            </div>
+            <p>Create new employee login credentials. Only Organization Head can create employee accounts for security.</p>
+            <button class="admin-action-btn">
+                <i class="fas fa-plus-circle me-1"></i>Create New Employee
+            </button>
+        </div>
+
+        <div class="admin-action-card" onclick="openManageCharges()">
+            <div class="action-card-header">
+                <div class="admin-action-icon icon-2">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h5>Modify Service Charges</h5>
+            </div>
+            <p>Update postal service charges based on weight, distance, and service type. Exclusive Organization Head right.</p>
+            <button class="admin-action-btn">
+                <i class="fas fa-edit me-1"></i>Manage Charges
+            </button>
+        </div>
+
+        <div class="admin-action-card" onclick="openProfileApprovals()">
+            <div class="action-card-header">
+                <div class="admin-action-icon icon-3">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h5>Profile Approvals</h5>
+            </div>
+            <p>Review and approve employee profile updates. Employees can update profiles but need admin approval.</p>
+            <button class="admin-action-btn">
+                <i class="fas fa-check-circle me-1"></i>View Pending (5)
+            </button>
+        </div>
+    </div>
+
+    <!-- EMPLOYEE MANAGEMENT TABLE -->
+    <div class="table-section">
+        <div class="table-card">
+            <div class="table-tabs">
+                <button class="tab-btn active" onclick="switchTable('employees')">Employees</button>
+                <button class="tab-btn" onclick="switchTable('charges')">Service Charges</button>
+                <button class="tab-btn" onclick="switchTable('pending')">Pending Approvals</button>
+            </div>
+
+            <!-- Employees Table -->
+            <div class="table-responsive" id="employeesTable">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Branch</th>
+                            <th>Position</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>EMP00123</strong></td>
+                            <td>John Smith</td>
+                            <td>Mumbai Central</td>
+                            <td>Delivery Manager</td>
+                            <td>john.smith@tarspost.gov</td>
+                            <td><span class="employee-status status-active">Active</span></td>
+                            <td>2024-03-15 09:42</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-table btn-edit" onclick="editEmployee('EMP00123')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn-table btn-reset" onclick="resetPassword('EMP00123')">
+                                        <i class="fas fa-key"></i> Reset
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>EMP00124</strong></td>
+                            <td>Priya Sharma</td>
+                            <td>Delhi North</td>
+                            <td>Customer Service</td>
+                            <td>priya.sharma@tarspost.gov</td>
+                            <td><span class="employee-status status-pending">Profile Update Pending</span></td>
+                            <td>2024-03-14 14:20</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-table btn-approve" onclick="approveProfile('EMP00124')">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button class="btn-table btn-edit">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>EMP00125</strong></td>
+                            <td>Raj Patel</td>
+                            <td>Bangalore South</td>
+                            <td>Sorting Supervisor</td>
+                            <td>raj.patel@tarspost.gov</td>
+                            <td><span class="employee-status status-active">Active</span></td>
+                            <td>2024-03-15 11:15</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-table btn-edit">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn-table btn-reset">
+                                        <i class="fas fa-key"></i> Reset
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>EMP00126</strong></td>
+                            <td>Anita Verma</td>
+                            <td>Chennai East</td>
+                            <td>Accounts Officer</td>
+                            <td>anita.verma@tarspost.gov</td>
+                            <td><span class="employee-status status-inactive">On Leave</span></td>
+                            <td>2024-03-10 16:45</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-table btn-edit">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Service Charges Table (Hidden) -->
+            <div class="table-responsive" id="chargesTable" style="display: none;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Service Type</th>
+                            <th>Weight Range</th>
+                            <th>Local (₹)</th>
+                            <th>National (₹)</th>
+                            <th>International (₹)</th>
+                            <th>Status</th>
+                            <th>Last Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Normal Post</strong></td>
+                            <td>0-50 grams</td>
+                            <td>10</td>
+                            <td>25</td>
+                            <td>100</td>
+                            <td><span class="charge-status status-current">Current</span></td>
+                            <td>2024-03-01</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-table btn-edit" onclick="editCharge('normal')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Speed Post</strong></td>
+                            <td>0-50 grams</td>
+                            <td>30</td>
+                            <td>55</td>
+                            <td>200</td>
+                            <td><span class="charge-status status-current">Current</span></td>
+                            <td>2024-03-01</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-table btn-edit">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Courier</strong></td>
+                            <td>0-50 grams</td>
+                            <td>50</td>
+                            <td>85</td>
+                            <td>300</td>
+                            <td><span class="charge-status status-updated">Updated</span></td>
+                            <td>2024-03-10</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-table btn-edit">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>VPP</strong></td>
+                            <td>0-50 grams</td>
+                            <td>25</td>
+                            <td>45</td>
+                            <td>150</td>
+                            <td><span class="charge-status status-current">Current</span></td>
+                            <td>2024-02-15</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-table btn-edit">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pending Approvals Table (Hidden) -->
+            <div class="table-responsive" id="pendingTable" style="display: none;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Update Type</th>
+                            <th>Current Value</th>
+                            <th>Requested Value</th>
+                            <th>Requested On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>EMP00124</strong> (Priya Sharma)</td>
+                            <td>Email Update</td>
+                            <td>priya@tarspost.gov</td>
+                            <td>priya.sharma@tarspost.gov</td>
+                            <td>2024-03-14</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-table btn-approve">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button class="btn-table btn-delete">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>EMP00130</strong> (Sanjay Kumar)</td>
+                            <td>Phone Number</td>
+                            <td>9876543210</td>
+                            <td>9876543290</td>
+                            <td>2024-03-13</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-table btn-approve">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button class="btn-table btn-delete">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- CREATE EMPLOYEE MODAL -->
+<div class="modal-overlay" id="createEmployeeModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-user-plus me-2"></i>Create New Employee</h3>
+            <button class="modal-close" onclick="closeModal('createEmployeeModal')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="createEmployeeForm">
+                <div class="mb-3">
+                    <label class="form-label">Full Name *</label>
+                    <input type="text" class="form-control" placeholder="Enter employee full name" required>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Employee ID *</label>
+                        <input type="text" class="form-control" placeholder="EMP001XX" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Branch *</label>
+                        <select class="form-select" required>
+                            <option value="">Select Branch</option>
+                            <option value="mumbai">Mumbai Central</option>
+                            <option value="delhi">Delhi North</option>
+                            <option value="bangalore">Bangalore South</option>
+                            <option value="chennai">Chennai East</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Position *</label>
+                    <select class="form-select" required>
+                        <option value="">Select Position</option>
+                        <option value="manager">Delivery Manager</option>
+                        <option value="supervisor">Sorting Supervisor</option>
+                        <option value="service">Customer Service</option>
+                        <option value="accounts">Accounts Officer</option>
+                        <option value="clerk">Postal Clerk</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" class="form-control" placeholder="employee@tarspost.gov" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Initial Password *</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="empPassword" value="TempPass@123" required>
+                        <button type="button" class="btn btn-outline-secondary" onclick="generatePassword()">
+                            <i class="fas fa-redo"></i> Generate
+                        </button>
+                    </div>
+                    <small class="text-muted">Employee will be asked to change password on first login</small>
+                </div>
+
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Note:</strong> Only Organization Head can create employee accounts. Login credentials will be sent to the employee's email.
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline-secondary" onclick="closeModal('createEmployeeModal')">Cancel</button>
+            <button class="btn btn-primary" onclick="submitEmployeeForm()">Create Employee</button>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT CHARGES MODAL -->
+<div class="modal-overlay" id="editChargesModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-money-bill-wave me-2"></i>Modify Service Charges</h3>
+            <button class="modal-close" onclick="closeModal('editChargesModal')">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="editChargesForm">
+                <div class="mb-3">
+                    <label class="form-label">Service Type *</label>
+                    <select class="form-select" required>
+                        <option value="">Select Service</option>
+                        <option value="normal">Normal Post</option>
+                        <option value="speed">Speed Post</option>
+                        <option value="courier">Courier</option>
+                        <option value="vpp">VPP</option>
+                        <option value="money">Money Order</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Weight Range *</label>
+                    <select class="form-select" required>
+                        <option value="">Select Weight Range</option>
+                        <option value="0-50">0-50 grams</option>
+                        <option value="51-200">51-200 grams</option>
+                        <option value="201-500">201-500 grams</option>
+                        <option value="501-1000">501-1000 grams</option>
+                        <option value="1000+">Above 1 kg</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Local (₹) *</label>
+                        <input type="number" class="form-control" placeholder="0" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">National (₹) *</label>
+                        <input type="number" class="form-control" placeholder="0" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">International (₹)</label>
+                        <input type="number" class="form-control" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Effective From *</label>
+                    <input type="date" class="form-control" required>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <strong>Warning:</strong> Changing service charges will affect all future deliveries. Review carefully before updating.
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline-secondary" onclick="closeModal('editChargesModal')">Cancel</button>
+            <button class="btn btn-warning" onclick="updateCharges()">Update Charges</button>
+        </div>
+    </div>
+</div>
+

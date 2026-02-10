@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Profile | TARS E-Post Office</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --accent-pink: #ec4899;
+        }
+        
+        body {
+            background: #f8fafc;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .profile-container {
+            max-width: 800px;
+            margin: 30px auto;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, var(--accent-pink), #db2777);
+            color: white;
+            padding: 25px 30px;
+        }
+        
+        .profile-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .profile-body {
+            padding: 30px;
+        }
+        
+        .employee-avatar {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent-pink), #db2777);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: 600;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-section {
+            background: #fdf2f8;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #fbcfe8;
+        }
+        
+        .section-title {
+            color: var(--accent-pink);
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fbcfe8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .read-only-field {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            border-radius: 8px;
+            color: #6b7280;
+        }
+        
+        .change-password-section {
+            background: #f0f9ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px dashed #dbeafe;
+        }
+        
+        .btn-update {
+            background: linear-gradient(135deg, var(--accent-pink), #db2777);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        
+        .approval-status {
+            background: #fef3c7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-card">
+            <!-- Header -->
+            <div class="profile-header">
+                <h1>
+                    <i class="fas fa-user-cog"></i>
+                    Employee Profile Update
+                    <span class="badge bg-light text-pink ms-2">Employee Access</span>
+                </h1>
+                <p class="mb-0">Update your profile information (Requires Admin approval)</p>
+            </div>
+            
+            <!-- Body -->
+            <div class="profile-body">
+                <!-- Employee Avatar -->
+                <div class="employee-avatar">
+                    <div class="avatar-circle">JS</div>
+                    <h4 class="mb-1">John Smith</h4>
+                    <div class="text-muted">
+                        <i class="fas fa-id-card me-1"></i>
+                        EMP00123 • Delivery Manager
+                    </div>
+                </div>
+                
+                <form id="profileUpdateForm">
+                    <!-- Basic Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-user"></i>
+                            Basic Information
+                        </h3>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Employee ID</label>
+                                <div class="read-only-field">EMP00123</div>
+                                <small class="text-muted">Cannot be changed</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Branch</label>
+                                <div class="read-only-field">Mumbai Central</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" class="form-control" value="John" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" value="Smith" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" value="1990-05-15">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Gender</label>
+                                <select class="form-select">
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-address-book"></i>
+                            Contact Information
+                        </h3>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Official Email *</label>
+                                <div class="read-only-field">john.smith@tarspost.gov</div>
+                                <small class="text-muted">Official email cannot be changed</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Personal Email</label>
+                                <input type="email" class="form-control" value="john.smith@gmail.com">
+                                <small class="text-muted">For communication updates</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Official Mobile *</label>
+                                <div class="read-only-field">+91 9876543210</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Personal Mobile</label>
+                                <input type="tel" class="form-control" value="+91 9876543210">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Current Address</label>
+                                <textarea class="form-control" rows="2">123, MG Road, Mumbai - 400001</textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">City</label>
+                                <input type="text" class="form-control" value="Mumbai">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">State</label>
+                                <input type="text" class="form-control" value="Maharashtra">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Pin Code</label>
+                                <input type="text" class="form-control" value="400001">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Employment Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-briefcase"></i>
+                            Employment Information
+                        </h3>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Position</label>
+                                <div class="read-only-field">Delivery Manager</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Department</label>
+                                <div class="read-only-field">Operations</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Joining Date</label>
+                                <div class="read-only-field">2022-06-15</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Employee Status</label>
+                                <div class="read-only-field">
+                                    <span class="badge bg-success">Active</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Reporting Manager</label>
+                                <div class="read-only-field">Mr. Rajesh Kumar</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Employee Type</label>
+                                <div class="read-only-field">Permanent</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Emergency Contact -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-phone-emergency"></i>
+                            Emergency Contact
+                        </h3>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Contact Person *</label>
+                                <input type="text" class="form-control" value="Jane Smith" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Relationship *</label>
+                                <select class="form-select" required>
+                                    <option>Spouse</option>
+                                    <option selected>Parent</option>
+                                    <option>Sibling</option>
+                                    <option>Friend</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Contact Number *</label>
+                                <input type="tel" class="form-control" value="+91 9876543211" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Alternate Number</label>
+                                <input type="tel" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Change Password -->
+                    <div class="change-password-section">
+                        <h3 class="section-title" style="color: var(--primary-blue);">
+                            <i class="fas fa-key"></i>
+                            Change Password
+                        </h3>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Current Password</label>
+                                <input type="password" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">New Password</label>
+                                <input type="password" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control">
+                            </div>
+                        </div>
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-outline-primary">
+                                <i class="fas fa-key me-2"></i>Change Password
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Admin Approval Status -->
+                    <div class="approval-status">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-user-shield text-warning fs-4 me-3"></i>
+                            <div>
+                                <h5 class="mb-2">Admin Approval Required</h5>
+                                <p class="mb-2">
+                                    Your profile updates require approval from the Organization Head.
+                                    Changes will be reviewed and activated within 24-48 hours.
+                                </p>
+                                <div class="small">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Last approved by Admin on: <strong>2024-02-15</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Buttons -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </button>
+                        <div>
+                            <button type="button" class="btn btn-outline-pink me-3" onclick="saveDraft()">
+                                <i class="fas fa-save me-2"></i>Save Draft
+                            </button>
+                            <button type="submit" class="btn btn-update">
+                                <i class="fas fa-paper-plane me-2"></i>Submit for Approval
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form submission
+        document.getElementById('profileUpdateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            if (!this.checkValidity()) {
+                alert('Please fill all required fields marked with *');
+                return;
+            }
+            
+            if (confirm('Submit profile updates for admin approval?')) {
+                // Show loading
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+                submitBtn.disabled = true;
+                
+                // Simulate API submission
+                setTimeout(() => {
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Show success
+                    alert('Profile updates submitted successfully!\n\nStatus: Pending Admin Approval\nYou will be notified once approved.');
+                }, 1500);
+            }
+        });
+        
+        function saveDraft() {
+            alert('Profile changes saved as draft. You can continue editing later.');
+        }
+        
+        // Password change
+        document.querySelector('.change-password-section .btn-outline-primary').addEventListener('click', function() {
+            const currentPass = document.querySelector('input[type="password"]').value;
+            const newPass = document.querySelectorAll('input[type="password"]')[1].value;
+            const confirmPass = document.querySelectorAll('input[type="password"]')[2].value;
+            
+            if (!currentPass || !newPass || !confirmPass) {
+                alert('Please fill all password fields');
+                return;
+            }
+            
+            if (newPass !== confirmPass) {
+                alert('New password and confirm password do not match');
+                return;
+            }
+            
+            if (newPass.length < 8) {
+                alert('Password must be at least 8 characters long');
+                return;
+            }
+            
+            if (confirm('Change your password?')) {
+                alert('Password changed successfully!');
+            }
+        });
+    </script>
+    
+    <style>
+        .btn-pink {
+            background: linear-gradient(135deg, var(--accent-pink), #db2777);
+            border: none;
+            color: white;
+        }
+        
+        .btn-outline-pink {
+            border-color: var(--accent-pink);
+            color: var(--accent-pink);
+        }
+        
+        .btn-outline-pink:hover {
+            background: var(--accent-pink);
+            color: white;
+        }
+        
+        .text-pink {
+            color: var(--accent-pink);
+        }
+    </style>
+</body>
+</html>
